@@ -56,12 +56,10 @@ def find_root(start: Path) -> Path | None:
 def layout_of(d: Path) -> str:
     """sdk | embedded | unknown.
 
-    An SDK function is a pyproject.toml AND a function/ package; an SDK test is the
-    pyproject alone. The SDK layout ships its own function/main.py, so only a main.py at
-    the directory root means embedded.
+    Any pyproject.toml means the SDK layout, for a function and a test alike. The SDK
+    layout ships its own function/main.py, so only a main.py or fn.py at the directory
+    root means embedded.
     """
-    if (d / "pyproject.toml").is_file() and ((d / "function").is_dir() or (d / "test").is_dir()):
-        return "sdk"
     if (d / "pyproject.toml").is_file():
         return "sdk"
     if (d / "main.py").is_file() or (d / "fn.py").is_file():

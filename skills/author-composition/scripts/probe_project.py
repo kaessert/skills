@@ -141,7 +141,7 @@ def print_fields(version_file: Path, kind: str) -> None:
     if lists:
         print()
         print("      NOTE: Upjet keeps Terraform's SINGULAR names for repeatable blocks —")
-        print(f"      these are lists despite the singular name: {', '.join(lists)}")
+        print(f"      these fields are lists, whatever their name: {', '.join(lists)}")
 
 
 
@@ -175,7 +175,7 @@ def project_xr_kinds(root: Path) -> dict[str, Path]:
 
 
 def crossplane_generation(root: Path) -> str:
-    """"v2", "v1", or "unknown" — read from the project's own XRDs.
+    """"v2", "v1", "mixed", or "unknown" — read from the project's own XRDs.
 
     This governs more of the guidance than the language does: a v1 project uses the
     non-namespaced provider models and a cluster-scoped ProviderConfig, and pointing it
