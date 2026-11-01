@@ -68,6 +68,15 @@ teardown() { teardown_stubs; }
   [ ! -f "$config_path" ]
 }
 
+@test "hub-kubectl makes a relative HUB_CA_FILE absolute" {
+  # kubectl resolves a relative path against the kubeconfig's own directory,
+  # which is a temporary one; hub-curl resolves it against the cwd.
+  cd "$STUB_DIR"
+  HUB_CA_FILE=ca.pem run "$SKILL_DIR/scripts/hub-kubectl" get controlplanes
+  [ "$status" -eq 0 ]
+  grep -q "certificate-authority: $STUB_DIR/ca.pem" "$STUB_DIR/seen-kubeconfig"
+}
+
 @test "hub-curl does not read the user's curlrc" {
   run "$SKILL_DIR/scripts/hub-curl" /apis
   [ "$status" -eq 0 ]
