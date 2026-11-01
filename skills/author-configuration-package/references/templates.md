@@ -81,6 +81,7 @@ Thumbs.db
 
 # Dependency cache
 .cache/
+.venv/
 ```
 
 ### Example XRs
