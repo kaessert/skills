@@ -238,12 +238,18 @@ kubectl apply -f apis/<resource>/definition.yaml
 kubectl wait --for=condition=Established xrd/<name>   # times out: kubectl describe xrd <name>
 kubectl apply --dry-run=server -f /tmp/bad-xr.yaml     # must be REJECTED, and say why
 kubectl apply --dry-run=server -f examples/<r>.yaml    # must be ACCEPTED
-kubectl patch <kind> <name> -n <ns> --type=merge --dry-run=server \
-  -p '{"spec":{"<immutable-field>":"other"}}'          # must be REJECTED
 ```
 
-Write one rejection case per rule, plus a valid control that must pass: a schema that rejects everything passes a suite of rejections. A transition rule takes three updates of a stored object: a change and an add or remove (optional field) are rejected, an unrelated update is accepted.
+Write one rejection case per rule, plus a valid control that must pass: a schema that rejects everything passes a suite of rejections.
 
 Without a control plane, a throwaway `kind` cluster with a CRD carrying the XRD's group, names and version schemas (one `storage: true`) gives the same verdict.
+
+A transition rule needs a stored object; a dry run stores none, and patching it then fails with `NotFound`, which looks like a rejection. On that CRD-only cluster (a control plane would compose resources, §9), apply the example, then patch it three ways: a change and an add or remove (optional field) must print the rule's message, an unrelated update passes.
+
+```bash
+kubectl apply -f examples/<r>.yaml
+kubectl patch <kind> <name> -n <ns> --type=merge --dry-run=server \
+  -p '{"spec":{"<immutable-field>":"other"}}'
+```
 
 Then read `kubectl get` output once, with real objects in it. Duplicate printer columns, a defaulted field that did not default, and a status that never populates are all invisible in the source and obvious in the table.
