@@ -214,7 +214,7 @@ Add `with --public` only when the user chose it; without a target the E2E skill 
 | A sub-agent reports FAILURE | One retry, with the failure in the brief (interactive: offer it). Fails again: stop and report; interactive options are retry, skip (fix later by hand), abort. |
 | Composition tests fail in stage 7 | Stop. Do not run E2E. Report the failing tests; after the fix, resume with `continue`. |
 | An E2E run looks stuck | `e2e-test-configuration` has stuck detection; check provisioning and quotas, or run the tests one at a time. |
-| A connection Secret is missing on a control plane | The resource the function reads connection details from lacks `writeConnectionSecretToRef`, or a key name is wrong: no render shows either. Check both as `control-plane-project-charter/references/charter/v2-resources.md` says; the function composes the Secret, and a test asserts the reference (`breaking-changes.md`, "Connection secrets"). |
+| A connection Secret is missing on a control plane | The resource the function reads connection details from lacks `writeConnectionSecretToRef`, or a key name differs from what the provider writes. Check both as `control-plane-project-charter/references/charter/v2-resources.md` says; the function composes the Secret, and a test asserts the reference (`breaking-changes.md`, "Connection secrets"). |
 
 ## Final summary template
 

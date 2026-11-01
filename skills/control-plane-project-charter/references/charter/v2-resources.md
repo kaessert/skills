@@ -153,13 +153,13 @@ source:
 - **On a namespaced MR the reference has only `name`.** The provider writes the Secret into the
   MR's namespace, which is the XR's, so name it per XR (`<xr-name>-<composition-key>`): a fixed
   name collides between two XRs in one namespace.
-- **No render can catch a missing reference.** `crossplane render` sets
-  `ConnectionDetails: nil // We don't support passing in observed connection details`, and the
-  render request up v0.55.0 sends carries observed resources as plain objects, so
-  `observedResources` in a composition test has no place for them either. A render-based test
-  can assert that the composed resource sets `writeConnectionSecretToRef` (assert it: that is the
-  regression a render can see) and that no connection Secret is composed while the details are
-  missing. It cannot show the values: those are unverified until a control plane.
+- **A render passes them only when the test supplies them.** up v0.55.0 renders with Crossplane
+  v2.3, which runs the same fetcher over the test's inputs: an observed mock that sets
+  `writeConnectionSecretToRef`, plus that Secret (in the mock's namespace) in `extraResources`,
+  reaches the function as its connection details. The test writes the mock's reference and the
+  Secret's keys, so also assert that the composed resource sets `writeConnectionSecretToRef` (that
+  is the regression a render can see) and that no connection Secret is composed while the details
+  are missing. Whether the provider writes those key names stays unverified until a control plane.
 
 **On a control plane**, a missing reference or a wrong key name looks the same: the managed
 resource reaches `Ready`, and the connection Secret the function composes never appears (the XR

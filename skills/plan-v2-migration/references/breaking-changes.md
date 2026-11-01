@@ -204,9 +204,8 @@ data:
   connection details to the function only when that resource sets `writeConnectionSecretToRef`
   (keep it, without `namespace`: Secret references, above), and a function must not fall back to
   an empty value when one is missing (`control-plane-project-charter` §5). Cover the status
-  values with `observedResources` in a test; the connection details reach no render, so assert
-  the reference and report the values as unverified
-  (`control-plane-project-charter/references/charter/v2-resources.md`).
+  values with `observedResources` in a test, and the connection details and the reference as
+  `control-plane-project-charter/references/charter/v2-resources.md` says.
 - `data` is base64. How each SDK exposes observed connection details (KCL sees them already
   base64-encoded) is in the language file.
 - Several composed resources can feed one Secret.

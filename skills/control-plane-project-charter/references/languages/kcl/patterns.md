@@ -158,9 +158,9 @@ _connectionSecret = lambda config: {str: any} -> [any] {
 The observed values exist only once the resource has been created and reported back, so the
 Secret is gated on every value it carries, and appears on a later reconcile. A test reaches the
 status branch only with `spec.observedResources`
-([charter §8](../../../SKILL.md#8-a-green-run-is-not-evidence)), and never the connection
-details: no render passes them, so assert `writeConnectionSecretToRef` on the `db-instance`
-instead ([`charter/v2-resources.md`](../../charter/v2-resources.md)).
+([charter §8](../../../SKILL.md#8-a-green-run-is-not-evidence)), and the connection details
+only as [`charter/v2-resources.md`](../../charter/v2-resources.md) says; assert
+`writeConnectionSecretToRef` on the `db-instance` either way.
 Importing `corev1` needs the Kubernetes API models: an `apiDependencies` entry in
 `upbound.yaml` for `k8s`, then `up project build`.
 
