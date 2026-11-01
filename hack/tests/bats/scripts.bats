@@ -382,6 +382,13 @@ teardown() { teardown_stubs; }
   [[ "$output" == *"must be a URL"* ]]
 }
 
+@test "hub-setup does not claim to save a URL it refused" {
+  unset HUB_API_URL HUB_INSECURE
+  run "$SKILL_DIR/scripts/hub-setup" --url http://plain.example.com
+  [ "$status" -eq 1 ]
+  [[ "$output" != *"Saved endpoint"* ]]
+}
+
 @test "saving twice replaces rather than appends" {
   unset HUB_API_URL
   "$SKILL_DIR/scripts/hub-setup" --url https://one.example.com >/dev/null 2>&1 || true
