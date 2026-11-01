@@ -216,7 +216,7 @@ func fail(format string, args ...any) {
 ## E2E RED
 
 An e2e RED is optional; what counts and when to take one: charter §3 (a mutation the control plane rejects
-counts too). Not the only composed resource: an XR that composes
+counts too). Never drop the only composed resource: an XR that composes
 nothing is Ready at once (Crossplane v2.3.1). Set `timeoutSeconds` just above the green run's measured
 `chainsaw/apply` time: a shorter one fails whatever you mutated. Check the failure is the Ready assertion: the
 error line names `((conditions[?type == 'Ready'])[0])`. The diff's `status: {}` is not the real status. Make
