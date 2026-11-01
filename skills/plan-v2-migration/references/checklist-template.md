@@ -15,8 +15,8 @@ Generated: [date] · Function language(s): [per function] · Test language: [lan
 
 - XRDs [n] · compositions [n] · functions [n] · composition tests [n] · E2E tests [n] · examples [n]
 - Breaking changes found: [each, with its breaking-changes.md section]
-- Decisions: [Kind kept or renamed; deletionPolicy mapping; each non-default providerConfigRef;
-  who reads the connection Secret] — [made by the user | assumed: why]
+- Decisions: [Kind kept or renamed; deletionPolicy mapping; each non-default providerConfigRef]
+  — [made by the user | assumed: why]
 - Rollout risk: [installed v1 APIs, if the user has a control plane running this package]
 
 Tick each item (`[x]`) when it is done. `execute-v2-migration` resumes at the first unticked one.
