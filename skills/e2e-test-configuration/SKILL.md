@@ -182,7 +182,7 @@ to pass: before you call an error terminal, read
 (`crossplane resource trace`); slow cloud resources (NAT gateways, RDS) are normal. Otherwise investigate with the
 brief in [troubleshooting.md](references/troubleshooting.md): hand it to a sub-agent to keep your context
 small, or follow it yourself. The target's reference says how to reach the control plane while it exists.
-Stop the run only if the investigation finds a terminal cause; otherwise let `timeoutSeconds` end it.
+Stop the run only if the investigation finds a terminal cause; otherwise let the test's timeouts end it.
 `up: error: context deadline exceeded` is not a diagnosis; report the underlying Configuration or Provider
 condition instead.
 
