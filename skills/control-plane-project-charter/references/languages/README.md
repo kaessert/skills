@@ -1,8 +1,5 @@
 # Language references
 
-One file per language, shared by every skill in this plugin, covering composition functions and
-tests. Language-neutral rules are in [`control-plane-project-charter`](../../SKILL.md), not here.
-
 ## Detecting the language
 
 Detect each directory on its own: the composition language from `functions/<n>/`, the test

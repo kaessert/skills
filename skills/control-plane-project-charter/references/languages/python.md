@@ -1,8 +1,5 @@
 # Python
 
-The language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
-[`python/`](python/) say how Python expresses them.
-
 The helper scripts ship with the `author-composition` skill, not the project. Write their full
 path, from that skill's directory, into every command: a shell variable set in one command is
 gone by the next.
