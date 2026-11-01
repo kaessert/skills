@@ -114,8 +114,8 @@ writing a test: it carries the templates and the silent failure modes.
    gate is `up test run "tests/test-*"` (charter §7).
 
 4. **Scaffold with `up test generate <name> [--e2e] --language <lang>`** (`kcl`, `python`,
-   `yaml`, `go`, `go-templating`); never create a test directory by hand. Pass the bare name:
-   the CLI prepends `test-`/`e2etest-`. Then write the test
+   `yaml`, `go`, `go-templating`); never create a test directory by hand (embedded Python: copy
+   an existing one). Pass the bare name: the CLI prepends `test-`/`e2etest-`. Then write the test
    from the template in the language file. Python: run `setup_venv.py` again after generating
    each test directory (`control-plane-project-charter/references/languages/python.md`).
 
