@@ -1,7 +1,5 @@
 # Go
 
-Everything Go-specific for a control-plane project: composition functions and tests.
-
 The language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
 [`go/`](go/) say how Go expresses them.
 

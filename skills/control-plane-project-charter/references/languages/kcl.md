@@ -1,7 +1,6 @@
 # KCL
 
-Everything KCL-specific for a control-plane project: composition functions and tests. The
-language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
+The language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
 [`kcl/`](kcl/) say how KCL expresses them.
 
 | | |

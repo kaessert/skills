@@ -1,7 +1,6 @@
 # Python: observed resources, readiness and connection Secrets
 
-Reading observed resources, gating on readiness without deleting what you already made, and
-writing a connection Secret. The Python index is [`../python.md`](../python.md).
+The Python index is [`../python.md`](../python.md).
 
 ## Observed resources are keyed by composition resource name
 

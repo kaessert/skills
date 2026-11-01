@@ -1,7 +1,6 @@
 # Python
 
-Everything Python-specific for a control-plane project: composition functions and tests. The
-language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
+The language-agnostic rules are in [`control-plane-project-charter`](../../SKILL.md); this file and
 [`python/`](python/) say how Python expresses them.
 
 The helper scripts ship with the `author-composition` skill, not the project. Write their full

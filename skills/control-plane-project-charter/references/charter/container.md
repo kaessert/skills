@@ -1,6 +1,6 @@
 # The container boundary
 
-Where manifest generation and function rendering run, and what crosses into them. [`control-plane-project-charter` §7](../../SKILL.md#7-the-container-boundary) states the rule.
+[`control-plane-project-charter` §7](../../SKILL.md#7-the-container-boundary) states the rule.
 
 ---
 

@@ -1,10 +1,7 @@
 # Composition patterns — what they mean
 
-The language-agnostic half of composition authoring: what each pattern is *for*, when it
-applies, and how it fails. The syntax is in the charter's language files, indexed by
+The syntax is in the charter's language files, indexed by
 `control-plane-project-charter/references/languages/README.md`, under the same pattern names.
-What a v2 managed resource needs, the container boundary, the TDD loop and what a green run
-proves are in the charter, not here.
 
 ---
 

@@ -1,8 +1,6 @@
 # Running the project on a dev control plane
 
-`up project run`, step by step: the Space pre-flight, the choice you hand back when a Space
-cannot pull, applying credentials and an example XR, confirming the run reconciled, and what to
-do when a run hangs on `Waiting for package to be ready`. The skill's Phase 5 holds the
+The skill's Phase 5 holds the
 never-rules. Where a run lands, the non-interactive `up ctx` forms, what `--public` does, and why
 a private repository wedges the run are in
 `control-plane-project-charter/references/charter/targets.md`: read it with this.

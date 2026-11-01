@@ -1,8 +1,6 @@
 # Python: composition function patterns
 
-The function bootstrap, building a managed resource, and the Python-specific data-shape traps:
-tag maps, `resource.update()` semantics, a Fatal result, optional XRD objects, namespaces, and
-XRD schemas that generate clean models. The Python index is [`../python.md`](../python.md).
+The Python index is [`../python.md`](../python.md).
 
 ## Function bootstrap
 

@@ -1,6 +1,6 @@
 # Reading a render, and making a suite exhaustive
 
-What a clean `up project build` checks per language, how to find what a function emitted, how `assertResources` matches, the one assertion that catches a surplus resource, and what a suite must contain. [`control-plane-project-charter` §8](../../SKILL.md#8-a-green-run-is-not-evidence) states the rule.
+[`control-plane-project-charter` §8](../../SKILL.md#8-a-green-run-is-not-evidence) states the rule.
 
 ## What a clean `up project build` checks
 

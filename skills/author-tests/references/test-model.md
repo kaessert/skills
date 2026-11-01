@@ -1,7 +1,6 @@
 # The test model, patterns and common mistakes (language-agnostic)
 
-The object model, structuring patterns and mistakes that apply to Crossplane configuration tests in
-every language. The syntax is in the charter's language files, indexed by
+The syntax is in the charter's language files, indexed by
 `control-plane-project-charter/references/languages/README.md`; writing an `E2ETest` is
 [e2e.md](e2e.md).
 
