@@ -7,7 +7,7 @@ scripts/hub-health | jq '.resources'
 ```
 
 Answer with three numbers, because the API can only produce three: how many are
-assessable, how many are explicitly failing, and how many never reported. Do not
+assessable, how many are explicitly failing, and how many are Unknown or never reported. Do not
 turn it into one percentage of the total — see [querying.md](querying.md).
 
 By kind:
