@@ -185,9 +185,9 @@ provider-kubernetes `Object`, is the exception: nothing fills in its namespace, 
 ## Connection secrets
 
 Only legacy cluster-scoped XRs write connection secrets. For a namespaced XR,
-`connectionSecretKeys` (XRD), `writeConnectionSecretToRef` (XR) and
-`writeConnectionSecretsToNamespace` (Composition) do nothing. To keep exposing connection
-details, the function composes a `Secret`:
+`writeConnectionSecretToRef` (XR) and `writeConnectionSecretsToNamespace` (Composition) do
+nothing, and the Composition's `publishConnectionDetailsWithStoreConfigRef` is gone (v2 has no
+external secret stores). To keep exposing connection details, the function composes a `Secret`:
 
 ```yaml
 apiVersion: v1

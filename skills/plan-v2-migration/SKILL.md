@@ -93,7 +93,7 @@ sections apply to each.
 # XRDs: version, scope, Kind, claim and connection-secret fields
 yq '[.apiVersion, .spec.scope, .spec.names.kind, .spec.claimNames, .spec.connectionSecretKeys, .spec.defaultCompositeDeletePolicy]' apis/<path>/definition.yaml
 # Compositions
-yq '[.spec.mode, .spec.writeConnectionSecretsToNamespace, .spec.compositeTypeRef, .spec.pipeline[].functionRef.name]' apis/<path>/composition.yaml
+yq '[.spec.mode, .spec.writeConnectionSecretsToNamespace, .spec.publishConnectionDetailsWithStoreConfigRef, .spec.compositeTypeRef, .spec.pipeline[].functionRef.name]' apis/<path>/composition.yaml
 # Examples
 yq '[.kind, .metadata.namespace, .spec.compositionSelector, .spec.compositionRef, .spec.writeConnectionSecretToRef]' examples/<file>.yaml
 
