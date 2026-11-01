@@ -106,14 +106,15 @@ resolved value takes the whole list, and Crossplane's next apply takes it back
 from its observed status instead.
 
 **Check for a `*Ref` before writing any status-plumbing logic.** The generated schema lists
-them. A DynamoDB `Table` encrypted by a `Key` you also create needs only
-`serverSideEncryption.kmsKeyArnRef: {name: <key-name>}` — no status reading at all.
+them. A resource that consumes another one you also create needs only
+`<field>Ref: {name: <target-name>}`, the `metadata.name` your function sets on the target
+(charter §5) — no status reading at all.
 
 Selectors come in three shapes, and the choice is about coupling:
 
 | Selector | Matches | Use when |
 |---|---|---|
-| direct `*Ref` by name | the exact resource you named | you created it in this composition and know its key |
+| direct `*Ref` by name | the exact resource you named | you set the target's `metadata.name` yourself (charter §5), not a composition key |
 | `matchControllerRef` | resources composed by the same XR | you want "the VPC belonging to this XR" without naming it |
 | `matchLabels` | anything carrying the labels | crossing composition boundaries — the loosest coupling, and the easiest to break silently |
 
