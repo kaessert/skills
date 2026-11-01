@@ -207,8 +207,8 @@ python3 <author-configuration-package>/scripts/check_xrd_schema.py \
   apis/*/definition.yaml
 ```
 
-Exit `0` is clean, `10` is at least one finding, and `2` means it extracted nothing — a corpus
-error, not a pass. `FAIL` lines are defects; `REVIEW` lines (booleans, bare strings) are calls
+Exit `0` is clean, `10` is at least one finding, and `2` is an error (nothing extracted, an
+unusable exceptions file, no PyYAML), not a pass. `FAIL` lines are defects; `REVIEW` lines (booleans, bare strings) are calls
 for you to make. The `ACRONYMS` table applies to the **Kind** only; trim it to the acronyms this
 API uses.
 
