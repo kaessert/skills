@@ -83,7 +83,7 @@ against the unmigrated function, then migrate the function until they pass.
 
 [None: Kinds and directory names are kept.] Otherwise, only for a Kind renamed in stage 2:
 
-- [ ] `git mv functions/[old] functions/[new]`; `functionRef.name` matches
+- [ ] `git mv functions/[old] functions/[new]`; `functionRef.name` = `<org>-<repo>[new]`
 - [ ] `git mv tests/[old] tests/[new]`
 
 ## Stage 7: Verification
