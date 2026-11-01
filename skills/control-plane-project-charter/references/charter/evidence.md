@@ -23,8 +23,6 @@ up test run "tests/<t>" --function-logs
 grep -h "composition-resource-name:" <dir>/*/render.log | sort -u
 ```
 
-Three things about that path:
-
 - **`--function-logs` is what writes the artifacts.** `--output-dir` alone writes nothing; it
   only changes the base directory. `--function-logs` is rejected outright with `--e2e`. A
   plain `up test run` writes no `_output/composition_test/<ts>/`, so any directory already
@@ -131,9 +129,8 @@ on the desired state (Go, Python).
 The usual first suite is **one** test against the shipped example XR (`xrPath` plus `xrdPath`),
 asserting **only** composed resources. Write that test yourself: `up test generate`'s stub leaves
 `xrPath` empty ([`generators.md`](generators.md)), and the inline-`xr` tests below add to it,
-they don't replace it. Alone, that suite is green over a function that crashes on a minimal XR,
-silently drops status fields, and never runs its readiness branch. "The tests pass" is not a
-verification claim until the suite covers these three shapes. Each language file shows them in its own
+they don't replace it. "The tests pass" is not a verification claim until the suite covers the
+three shapes below (charter §8). Each language file shows them in its own
 syntax (Python: `languages/python/tests.md`; Go: `languages/go/tests.md`; YAML:
 `languages/yaml.md`).
 
