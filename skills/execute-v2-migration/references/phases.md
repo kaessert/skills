@@ -1,13 +1,6 @@
 # Running the stages
 
-The commands for each stage, the sub-agent briefs, what to do when a step fails, and the final
-summary. What changes in each file is in the plan, which points at sections of
-`plan-v2-migration` `breaking-changes.md`; read the section before you edit.
-
 ## Stage 0: Pre-flight
-
-Find the branch first: the plan, with its ticks, may exist only on `migrate-to-v2`, so the plan
-and v1 checks have to run on that branch, not on whatever happens to be checked out.
 
 ```bash
 git status --porcelain
