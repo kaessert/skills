@@ -19,8 +19,7 @@ mutant both turn it red, and the failure modes in the last section are reproduce
 Consequences:
 
 - **The program generates tests; it is not one.** Assertions go in `assertResources`, where `up` evaluates them
-  against a render. A program that checks repo files and exits non-zero on a mismatch fails as `✗ Parsing
-  tests`, indistinguishable from a broken test, and, printing `items: []`, passes as `No test files found`.
+  against a render.
   For checks that are not a render, see `author-tests` "Checking what is not a render".
 - **Commit `go.mod` and `go.sum` after running `go mod tidy` yourself.** `up test run` tidies in place, so an
   untidy module leaves the tree dirty after every test run.
