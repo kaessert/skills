@@ -20,7 +20,7 @@ To find what a function emitted, read the render, not the assertions:
 ```bash
 up test run "tests/<t>" --function-logs
 # the run prints: Test artifacts written to <dir>
-grep -h "composition-resource-name:" <dir>/*/render.log | sort
+grep -h "composition-resource-name:" <dir>/*/render.log | sort -u
 ```
 
 Three things about that path:
@@ -36,9 +36,8 @@ Three things about that path:
   yields `test-storagebucket-bucket-created/` and `test-storagebucket-bucket-not-yet-created/`.
   Glob the run directory; don't guess a name.
 
-That lists every resource the function produced, including the ones nothing asserts; `uniq -c`
-adds nothing, since every name is unique. A new resource is untested until it is named in an
-assertion.
+That lists every resource the function produced, including the ones nothing asserts. A new
+resource is untested until it is named in an assertion.
 
 `--debug` also prints each test's render to stderr once the run ends, with or without
 `--function-logs` (which adds the function logs), and writes no directory. It is a `test run` flag:
@@ -189,7 +188,7 @@ composed resource is observed ready, else `"False"`. That proves the function, o
 function-auto-ready, marks readiness.
 
 **3. Assert every `status` field the function writes, on the composite.** `assertResources`
-matches the composite ([§8](../../SKILL.md#8-a-green-run-is-not-evidence)). Without this, a
+matches the composite too. Without this, a
 status write that clobbers nested keys — writing the status more than once can drop all but the
 last (Go: `languages/go/functions.md`, several status fields) — passes silently, and you blame
 the provider.
