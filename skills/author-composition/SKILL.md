@@ -112,7 +112,8 @@ the simplest correct behaviour, say so in your summary, and continue.
 
 1. **Layout** — match what the project already uses; never convert one to the other.
 2. **Composition keys** — they become `crossplane.io/composition-resource-name`, and
-   Crossplane derives resource names from them. A rename is a migration.
+   Crossplane derives resource names from them. A rename, like a removed resource, deletes the
+   live one: a migration.
 3. **References before status plumbing.** If resource B needs an ARN or ID from resource A,
    a `*Ref` field makes the provider resolve it, so the composition stays single-pass and
    never reads A's status.

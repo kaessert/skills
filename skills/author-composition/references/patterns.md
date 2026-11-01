@@ -19,9 +19,13 @@ Three parts matter, identical in every language:
 | `req.observed.resources` | composed resources **that already exist**, keyed by composition key | assuming it is populated. In a composition test it is `{}` unless the test supplies `observedResources`, with mocks as `control-plane-project-charter/references/charter/evidence.md` (Coverage) describes |
 | `rsp.desired.resources["key"]` | what you want to exist, keyed by composition key | treating the key as cosmetic. It becomes `crossplane.io/composition-resource-name`, and Crossplane derives the resource name from it |
 
-**The composition key is an API.** Renaming a key on an existing platform orphans the
-resource it used to name: Crossplane sees the old resource as no longer desired and the new
-one as new. Choose keys as deliberately as a field name, and treat a rename as a migration.
+**The composition key is an API.** A composed resource the function stops returning, because
+its key was renamed or the resource removed, is deleted by Crossplane on every existing XR that
+runs the new version, and under the default management policies its cloud resource with it; a
+renamed key then creates a new one. Either is a migration: to keep the cloud resource, first
+ship a version that returns it with `Delete` dropped from its `managementPolicies`
+(`control-plane-project-charter/references/charter/v2-resources.md`), let every XR run it,
+then stop returning it. Choose keys as deliberately as a field name.
 
 ---
 

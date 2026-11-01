@@ -112,7 +112,8 @@ generateNetworkResources = lambda config: {str: any} -> [any] {
 Every resource sets `forProvider` and nothing else unless the project asks
 ([charter §5](../../../SKILL.md#5-crossplane-v2-what-a-composed-resource-actually-needs)), and
 merges `config.metadata("<key>")` into its metadata: the key is the composition resource name,
-so it must be unique per resource and stable across runs (renaming it orphans the live resource).
+so it must be unique per resource and stable across runs (renaming it deletes the live resource:
+author-composition's `patterns.md`).
 Set `metadata.name` only when the resource needs a stable external name.
 
 ## Composing a connection Secret
