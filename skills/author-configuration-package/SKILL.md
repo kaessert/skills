@@ -246,7 +246,7 @@ When several entries match one finding, the most specific gives the reason. An e
 matches nothing, or only findings a more specific entry already covers, is reported for REVIEW,
 and the script can then serve as a gate. To read a frozen API's state without gating, pass
 `--report-only` (exit 0 despite findings). A skeleton XRD has too few fields to count as an
-extraction, so pass `--min-corpus` until the API has grown.
+extraction, so pass `--min-corpus <N>` until the API has grown.
 
 ## Phase 4: Add dependencies
 
