@@ -149,7 +149,7 @@ The rules live in the charter; the code is in the language file.
   and Secrets included: Crossplane overwrites it. The two exceptions are in charter §5.
 - **Connection details:** a v2 XR publishes none (no `writeConnectionSecretsToNamespace`), so
   compose the Secret yourself from the observed resources' details, read by composition key.
-  When they arrive, and what no render shows: charter §5 and
+  When they arrive, and what a render shows: charter §5 and
   `control-plane-project-charter/references/charter/v2-resources.md`.
 - **A composed ProviderConfig**, or anything else `function-auto-ready` cannot judge: mark it
   ready explicitly, or the XR never becomes ready.

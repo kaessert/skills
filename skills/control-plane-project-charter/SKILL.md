@@ -244,7 +244,7 @@ resource.
 | `providerConfigRef` | Omit it if and only if `ClusterProviderConfig/default` exists and is the right one | The CRD defaults it to `ClusterProviderConfig/default` |
 | `metadata.name` | Only for a stable external name | Otherwise generated: deterministic in a render (safe to assert), not across re-creations |
 | `crossplane.io/composition-resource-name` | Never by hand | It comes from the key you store the resource under |
-| `writeConnectionSecretToRef` | **Yes, on every resource whose connection details the function reads** | Crossplane hands a composed resource's connection details to the function only from the Secret this names. Without it they arrive empty, and no render shows the difference |
+| `writeConnectionSecretToRef` | **Yes, on every resource whose connection details the function reads** | Crossplane hands a composed resource's connection details to the function only from the Secret this names. Without it they arrive empty (Detail below) |
 
 **Never let a missing connection detail fall back to a value.** They are empty until the
 provider has written that Secret, and always empty without the reference above, so a default

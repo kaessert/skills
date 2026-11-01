@@ -87,7 +87,7 @@ Run the two greps under "Grep your own function before you report" in
   miss. A namespace set on a composed resource of a namespaced XR is overwritten by Crossplane.
 - A function that reads a composed resource's connection details sets
   `writeConnectionSecretToRef` on that resource, and composes nothing from a missing value: a
-  fallback such as `or ""` is a bug no render shows
+  fallback such as `or ""` is a bug
   ([`v2-resources.md`](v2-resources.md#connection-details-reach-a-function-only-through-writeconnectionsecrettoref)).
 
 ## Provider constraints and dependencies
