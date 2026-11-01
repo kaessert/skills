@@ -8,8 +8,8 @@ references:
 
 # Composition Authoring
 
-Author and modify Crossplane composition functions, in any language `up function generate`
-supports, test first.
+Author and modify Crossplane composition functions, in KCL, Python, Go,
+go-templating or (by hand) TypeScript, test first.
 
 ## Before you start
 
