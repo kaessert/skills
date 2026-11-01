@@ -216,11 +216,11 @@ Two checks, because one regex cannot do both:
 
 ```bash
 # 1. The two fields that are not hardcoded on a managed resource unless the project sets them.
-grep -rnE 'providerConfigRef|managementPolicies' functions/
+grep -rniE 'providerConfigRef|managementPolicies' functions/
 
 # 2. An assignment to a namespace field — not the word "namespace", which appears in
 #    every honest comment explaining why the field is deliberately absent.
-grep -rnE '(metadata\.)?namespace\s*[:=]' functions/
+grep -rniE '(metadata\.)?namespace\s*[:=]' functions/
 ```
 
 "No output" is not the pass condition: a well-commented function mentions these fields. Judge

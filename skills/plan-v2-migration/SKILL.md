@@ -100,7 +100,7 @@ yq '[.kind, .metadata.namespace, .spec.compositionSelector, .spec.compositionRef
 # Functions and tests: legacy provider groups and model paths, in any language
 grep -rnE '(aws|azure|gcp)\.upbound\.io|io[./]upbound[./](aws|azure|gcp)[./]|(kubernetes|helm)\.crossplane\.io|io[./]crossplane[./](kubernetes|helm)[./]' functions/ tests/
 # ... and the fields whose v2 meaning differs
-grep -rnE 'deletionPolicy|providerConfigRef|managementPolicies|[Ss]ecretRef|namespace\s*[:=]' functions/ tests/
+grep -rniE 'deletionPolicy|providerConfigRef|managementPolicies|[Ss]ecretRef|namespace\s*[:=]' functions/ tests/
 grep -rniE 'connection_?details|writeConnectionSecret' functions/ tests/
 ```
 
