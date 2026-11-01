@@ -17,7 +17,7 @@ the workflow and the report shapes; how to reach the control plane while it exis
 
 Known transient:
 
-- `failed to get restmapping: no matches for kind` early in a run (provider CRDs not installed yet).
+- `failed to get restmapping: no matches for kind` for a provider kind early in a run (its CRDs not installed yet).
 - `unexpected status code 429` (or 502/503) from `xpkg.upbound.io` at `Checking dependencies` or during
   control-plane creation: a registry rate limit. Retry with backoff rather than diagnosing it; a failure
   during control-plane creation can leave the control plane behind, so check for leftovers before the retry
@@ -29,6 +29,9 @@ Target-specific ones are in the target's reference.
 It does not block `Ready`, so a green E2E hides it. Something keeps rewriting the named object, most often the
 function and the provider writing the same field (`author-composition/references/patterns.md`, "Pattern:
 references beat status plumbing"). Report it.
+
+**Not transient:** `no matches for kind` for the project's own XR until the apply times out: its CRD was never
+created, and `kubectl describe xrd <name>` says why (`control-plane-project-charter/references/charter/xrd-design.md`).
 
 ## Resources under test
 
