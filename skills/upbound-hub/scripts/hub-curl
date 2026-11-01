@@ -6,7 +6,7 @@
 # curl against the Upbound Platform aggregated API, with auth attached.
 #
 #   hub-curl /apis | jq '.groups[].name'
-#   hub-curl '/apis/hub.upbound.io/v1beta1/resources?pageSize=100'
+#   hub-curl '/apis/hub.upbound.io/v1beta1/realms'
 #
 # The bearer token goes into a 0600 curl config file rather than a -H argument,
 # so it never appears in the process table. Anything on a command line is
