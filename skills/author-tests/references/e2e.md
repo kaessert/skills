@@ -12,9 +12,9 @@ On any target, in this order:
 2. The control plane is created, then `initResources` are applied, then the package is installed and waited for.
 3. `extraResources` are server-side applied: no wait, no condition check.
 4. The manifests are applied and `defaultConditions` asserted within `timeoutSeconds`.
-5. Teardown follows every test that got past setup, pass or fail: the test's resources, then the control
-   plane. `skipDelete: true` or `--skip-control-plane-cleanup` leaves the control plane up, and a setup failure
-   or a panic skips teardown silently (e2e-test-configuration's `local.md`, Leaks).
+5. Teardown follows every test that got its control plane, pass or fail: the test's resources, then the control
+   plane. `skipDelete: true` or `--skip-control-plane-cleanup` leaves the control plane up, and a failure while
+   creating it or a panic skips teardown silently (e2e-test-configuration's `local.md`, Leaks).
 
 `--function-logs` is rejected with `--e2e`: an e2e run writes no `render.log`, so its output and exit code are
 the only record.

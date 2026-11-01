@@ -129,10 +129,10 @@ Hand the sub-agent the table below with the brief. Its report decides what happe
   plane") says, before you report.
 - **Anything else**, including no cause found: keep waiting. The test's own `timeoutSeconds` ends a test that
   is running; a run still in setup (such as `Waiting for package to be ready`, below) is ended by
-  `setupTimeoutSeconds` instead, and a setup failure skips up's teardown without a message. So once the run
-  has exited, check its log for the `Tearing down test control plane` line before you report. Without it, find
-  what the run left behind ([local.md](local.md) Leaks; on a Space, `up controlplane list`) and clean it up as
-  `targets.md` says, then report the outcome with the analysis.
+  `setupTimeoutSeconds` instead. Once the run has exited, check its log for the `Tearing down test control
+  plane` line before you report. Without it, find what the run left behind ([local.md](local.md) Leaks; on
+  a Space, `up controlplane list`) and clean it up as `targets.md` says, then report the outcome with the
+  analysis.
 
 ## Failure patterns
 
