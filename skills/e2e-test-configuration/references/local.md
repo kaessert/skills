@@ -20,7 +20,7 @@ runs, and may change between versions.
   on kind. The shapes, the AWS credentials-file format and how to build it in memory are in author-tests'
   `e2e.md` reference.
 - **Why the default umask (SKILL.md Phase 2).** `up` writes the local registry's TLS certificate and key
-  (`/tmp/up-local-registry/<cluster>/.certs/`) with your umask, and the registry container runs as a
+  (`${TMPDIR:-/tmp}/up-local-registry/<cluster>/.certs/`) with your umask, and the registry container runs as a
   non-root user. Under `umask 077` it can't read them and exits; the run waits at `Waiting for package to
   be ready` until `context deadline exceeded`, about 10 min later (observed with up v0.55.0). `docker logs
   <cluster>-registry` shows `open /registry-data/.certs/tls.crt: permission denied`. To protect a credentials
@@ -189,7 +189,7 @@ After the run the cluster is gone, so `kubectl get managed` no longer works. The
   the cluster, a failure before `up` has its control plane back skips teardown with no message: the UXP
   install (a bad `--control-plane-version` or Helm value), the license, the pull secret, the registry, the
   image config, `setupTimeoutSeconds` running out, or an interrupt, all during `Creating local development
-  control plane`. The kind cluster, `<cluster>-registry` and `/tmp/up-local-registry/<cluster>/` stay
+  control plane`. The kind cluster, `<cluster>-registry` and `${TMPDIR:-/tmp}/up-local-registry/<cluster>/` stay
   behind (observed with up v0.55.0: `✗ Creating local development control plane`, and no `Tearing down`
   line). kind cleans up after a failure inside its own create. A later setup failure (sideload,
   `initResources`, the package wait, `extraResources`) is torn down. An `E2ETest` without `timeoutSeconds` panics after setup (exit 2) and leaks
@@ -202,4 +202,4 @@ After the run the cluster is gone, so `kubectl get managed` no longer works. The
 - **`kind delete cluster` leaves the registry container behind**
   (`control-plane-project-charter/references/charter/targets.md`). If you delete a leaked cluster by hand, check
   `docker ps -a` for this run's registry container (`upbound/olareg`) and remove it with
-  `docker rm -f -v <container>`, then `rm -rf /tmp/up-local-registry/<cluster>`.
+  `docker rm -f -v <container>`, then `rm -rf ${TMPDIR:-/tmp}/up-local-registry/<cluster>`.
