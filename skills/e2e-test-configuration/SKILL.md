@@ -99,14 +99,14 @@ the user explicitly asks you to.
 Read the test's own settings first:
 
 ```bash
-grep -rniE 'timeoutseconds|skipdelete' tests/e2etest-<n>/
+grep -rnwiE 'timeoutseconds|skipdelete' tests/e2etest-<n>/
 ```
 
 - **No `timeoutSeconds` in that output: don't run.** It is a broken test, not a sizing question: the run would
   panic after setup and leak its control plane (author-tests' `e2e.md` reference). Report it as a failed
   precondition.
 - **Worst case** ≈ build + `setupTimeoutSeconds` (default 600) + `timeoutSeconds` + `cleanupTimeoutSeconds`
-  (default 600). Scaffolds write `timeoutSeconds` 300 (Go) or 4500 (YAML, KCL, Python, go-templating).
+  (default 600) + 300 s teardown. Scaffolds write `timeoutSeconds` 300 (Go) or 4500 (YAML, KCL, Python, go-templating).
   Typical durations differ by target: see its reference.
 - **`skipDelete: true`** leaves the control plane and the cloud resources running. Say so before you run.
 - **Stuck threshold: `min(15 min, timeoutSeconds / 3)` with no new log output, counted from the line that
