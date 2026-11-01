@@ -131,7 +131,7 @@ returns with server-side apply (`composition_functions.go`, v2.4.3):
 - **A render keeps the input XR's status keys the function didn't write** (up v0.55.1).
 - **Custom conditions go in the response's conditions** (the language file), not desired
   `status.conditions`, where Crossplane's copy of the current ones freezes them at their first
-  value. Returned `Ready`, `Synced`, `Healthy` are ignored.
+  value. Returned `Ready`, `Synced`, `Healthy`, `UpToDate` are ignored.
 
 ---
 
