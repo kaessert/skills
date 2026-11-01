@@ -4,7 +4,7 @@ Use `scripts/hub-kubectl`, which points kubectl at Hub through a temporary
 kubeconfig.
 
 ```bash
-scripts/hub-kubectl get controlplanes -A
+scripts/hub-kubectl get controlplane <name> -n <realm>
 scripts/hub-kubectl replace -f controlplane.yaml -n <realm>
 ```
 

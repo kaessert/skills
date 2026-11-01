@@ -6,7 +6,7 @@
 # kubectl against the aggregated API. This is the write path; for reads prefer
 # hub-curl or hub-list, which paginate and are cheaper.
 #
-#   hub-kubectl get controlplanes -A
+#   hub-kubectl get controlplane <name> -n <realm>
 #   hub-kubectl apply -f controlplane.yaml -n default
 #
 # TLS:
