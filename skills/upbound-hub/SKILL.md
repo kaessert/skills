@@ -35,8 +35,8 @@ check first:
 scripts/hub-curl /apis | jq -r '.groups[].name'
 ```
 
-Within a group, v1beta1 is served everywhere; the v1alpha1 `Resource` and
-`ResourceStats` types are deprecated.
+Within a group, v1beta1 is served everywhere except `catalog.hub.upbound.io`
+(v1alpha1 on 1.0.x); the v1alpha1 `Resource` and `ResourceStats` types are deprecated.
 
 ## Setup
 
