@@ -137,12 +137,12 @@ printf '%s' '{"apiVersion":"hub.upbound.io/v1beta1","kind":"ControlPlane",
 | scripts/hub-kubectl create --raw \
     "/apis/hub.upbound.io/v1beta1/namespaces/<realm>/controlplanes/<name>/registrationtoken" \
     -f - \
-| jq -r '.status.registrationToken'
+| (umask 077; jq -r '.status.registrationToken' > "<file the user named>")
 ```
 
 The response is a full ControlPlane with the credential at
 `.status.registrationToken`. `create --raw` prints the whole object to stdout, so
-extract the field or redirect to a `umask 077` file. **Do not echo it into a
+extract the field into a `umask 077` file, as above. **Do not echo it into a
 transcript, a log, or a file the user did not ask for.**
 
 ## Do not write here
