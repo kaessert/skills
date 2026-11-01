@@ -215,7 +215,7 @@ unit-test request built with `Observed` only (checked against v0.5.0).
 
 ## Unit-test template: the fast tier (`functions/<n>/fn_test.go`)
 
-`go test ./...` in `functions/<n>/` calls `RunFunction` directly: about a second, no project build. It is
+The fast tier ([`../go.md`](../go.md)) is
 also the easiest home for absence: a typed model can't carry `assertResources`' expression key
 (`charter/evidence.md`), and a Go unit test on the desired state compares a whole map. Asserting the
 exact set of resource names catches a surplus resource too.
@@ -375,9 +375,6 @@ does: it passes, and disabling the Fatal branch turns all three checks red.
 | What you do | What happens |
 |---|---|
 | `go build ./...` in `functions/<n>/` | writes `./<n>`, about 55 MB, and `git add functions/<n>` commits it |
-| Leave the scaffold `fn_test.go` as it is | `go test` prints `ok`; zero cases ran |
 | `composed.From(model)` or `resource.AsStruct(x)` with a model or an `any` | compile or vet error: `does not implement runtime.Object (missing method DeepCopyObject)` |
 | Import the non-`.m.` model in a v2 project | compiles; the rendered resource carries the cluster-scoped `apiVersion` |
-| Guess a constant such as `BucketAPIVersions3AwsMUpboundIoV1Beta1` | the spelling varies per kind (`VPCApiVersion…`, `SubnetAPIVersion…`); read the `const (` block of that kind's file |
 | Pass a model constant as a `string` | `cannot use … (constant of string type …) as string value`: the constants are typed, use `string(c)` |
-| Delete the models `replace` as unused | the first model import fails: `unrecognized import path "dev.upbound.io/models"` |
