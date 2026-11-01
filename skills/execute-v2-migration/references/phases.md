@@ -62,11 +62,9 @@ If an item is already in its v2 form, tick it and move on.
 
 For each function, in the plan's order:
 
-1. **Tests first.** Hand the [test brief](#test-brief) to a sub-agent. It updates the tests that
-   cover the function and runs each with `up test run "tests/<test>"`. Expect red, and read
-   why: the failure must name a v2 difference, for example an expected `ec2.aws.m.upbound.io`
-   resource the unmigrated function does not emit. A compile error or a missing name is a test
-   mistake, not RED: the sub-agent fixes the test and reruns it.
+1. **Tests first.** Hand the [test brief](#test-brief) to a sub-agent, and read why each test went
+   red: the failure must name a v2 difference, for example an expected `ec2.aws.m.upbound.io`
+   resource the unmigrated function does not emit.
 2. **Then the function.** Hand the [function brief](#function-brief) to a sub-agent. It
    migrates the function and runs the language's compile check, then
    `up test run "tests/test-*"`, until every test passes.
@@ -147,8 +145,6 @@ test is wrong: fix it and run again.
 Report: RED as expected | FAILED; files changed; per test, the failure lines that show the v2
 difference; anything you could not update.
 ```
-
-For an E2E test, drop the run step: it runs in stage 7.
 
 ### Function brief
 
