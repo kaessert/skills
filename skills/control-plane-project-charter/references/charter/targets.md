@@ -102,10 +102,10 @@ before believing `kubectl`.
 ## Repository visibility and `--public`
 
 On a Space, the run pushes the configuration package to `spec.repository` (or `--repository`), and
-each embedded function to its own repository beside it. `up` creates a repository only when **all**
-of these hold: it does not exist yet, it is on the Upbound registry, and the login is not a robot
-token. A repository it creates is **private** unless `--public` is passed. It never changes an
-existing repository.
+each embedded function to its own repository, `<repository>_<function>`, which the install must pull
+too. `up` creates a repository only when **all** of these hold: it does not exist yet, it is on the
+Upbound registry, and the login is not a robot token. A repository it creates is **private** unless
+`--public` is passed. It never changes an existing repository.
 
 `--public` ("Create new repositories with public visibility") is accepted by `up test run`,
 `up project push`, `up project run`, `up project simulate` and `up project simulation create`.

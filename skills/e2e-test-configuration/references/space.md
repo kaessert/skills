@@ -31,8 +31,10 @@ up repository get "$REPO" --format=json 2>/dev/null \
   || echo "repository does not exist yet"
 ```
 
-`public = True` → go on. Anything else needs a decision that is not yours: `--public` only makes a repository
-it *creates* public, so it fixes "does not exist yet" and changes nothing for an existing private one
+`public = True` → go on (each function's repository too:
+`control-plane-project-charter/references/charter/targets.md`). Anything else needs a decision that
+is not yours: `--public` only makes a repository it *creates* public, so it fixes "does not exist
+yet" and changes nothing for an existing private one
 (`control-plane-project-charter/references/charter/targets.md`).
 
 - If the user already chose `--public` (earlier in the conversation, or relayed in the brief by an
