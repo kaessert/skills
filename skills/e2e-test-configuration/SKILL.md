@@ -101,7 +101,7 @@ the user explicitly asks you to.
 Read the test's own settings first:
 
 ```bash
-grep -rnwiE 'timeoutseconds|skipdelete' tests/e2etest-<n>/
+grep -rnwiE 'timeoutseconds|setuptimeoutseconds|cleanuptimeoutseconds|skipdelete' tests/e2etest-<n>/
 ```
 
 - **No `timeoutSeconds` in that output: don't run.** It is a broken test, not a sizing question: the run would
