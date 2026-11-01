@@ -72,7 +72,7 @@ items = network.generateNetworkResources(_config) \
     + storage.generateStorageResources(_config)
 ```
 
-`items` is what function-kcl reads. Name every other top-level variable with a leading `_`:
+`items` is what function-kcl reads. Give every top-level variable you reassign a leading `_`:
 reassigning a top-level name fails with `ImmutableError … Can not change the value of 'items',
 because it was declared immutable`.
 
