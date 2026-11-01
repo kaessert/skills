@@ -323,8 +323,9 @@ spec:
         versioningConfiguration: { status: Enabled }
 ```
 
-The rest of the suite (the versioning-off branch with a `resourceRefs` guard, the observed
-bucket driving `status.bucketArn`) is in [`go-templating.md`](go-templating.md), and
+The rest of the suite is in [`go-templating.md`](go-templating.md) (the versioning-off branch
+with a `resourceRefs` guard) and [`go/tests.md`](go/tests.md) (the observed bucket driving
+`status.bucketArn`), and
 [`yaml.md`](yaml.md) has the YAML object model.
 
 | What you see | Cause |
