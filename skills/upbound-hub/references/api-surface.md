@@ -43,10 +43,6 @@ did not appear on the deployment tested, which had the `Catalog`, `Registry` and
 `AgentSessions` feature gates **off**. Absence here is not evidence of removal.
 Check `/apis` on a deployment with those gates enabled before concluding either way.
 
-**Do not pin a group.** `scripts/hub-list` and `scripts/hub-stats` resolve group
-and version from `/apis`. Within a group, target v1beta1; the v1alpha1 `Resource`
-and `ResourceStats` types are deprecated.
-
 ## Core resources
 
 On 1.0.x these are all under `hub.upbound.io/v1beta1`. On 1.1.0 they are split
