@@ -116,7 +116,9 @@ up test run "tests/test-*"
 
    No managed resource may use a legacy provider group, and each carries `forProvider` only,
    unless the project's spec or API sets more (a kept non-`default` `providerConfigRef`, a
-   mapped `deletionPolicy`) — `control-plane-project-charter` §5.
+   mapped `deletionPolicy`) or the language's models materialize a CRD default
+   (`control-plane-project-charter/references/charter/v2-resources.md`) —
+   `control-plane-project-charter` §5.
 3. E2E tests create cloud resources and take long (durations: `e2e-test-configuration`). Run
    them only with the user's go-ahead, through the [E2E brief](#e2e-brief); otherwise the
    summary says "not run".

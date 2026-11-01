@@ -90,7 +90,7 @@ against the unmigrated function, then migrate the function until they pass.
 
 - [ ] `verify-configuration`: `up project build` and every composition test pass
 - [ ] Render one example: no legacy provider group; managed resources carry `forProvider` only,
-      unless the project's spec or API sets more
+      unless the project's spec, API or models set more (charter `v2-resources.md`)
 - [ ] E2E tests (`e2e-test-configuration`): create cloud resources, so only with the user's
       go-ahead; otherwise listed as not run
 
