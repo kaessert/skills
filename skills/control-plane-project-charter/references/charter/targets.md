@@ -176,7 +176,8 @@ and so cannot hit that row — but is not the Space they chose, and has its own 
   It finds the control plane the same way a run does, so pass `--local` when the context is a Space;
   it asks for confirmation unless `--force`. It deletes nothing on the control plane first (below).
 - **`kind delete cluster --name up-<project>` leaves `up-<project>-registry` running** (*observed*).
-  Remove it with `docker rm -f -v up-<project>-registry`.
+  Remove it with `docker rm -f -v up-<project>-registry`, then
+  `rm -rf ${TMPDIR:-/tmp}/up-local-registry/up-<project>`.
 
 ### Delete the XRs, and wait, before the control plane
 
