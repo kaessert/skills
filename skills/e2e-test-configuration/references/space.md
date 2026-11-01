@@ -64,9 +64,9 @@ up test run "tests/e2etest-<n>" --e2e --control-plane-group="<group>" --kubeconf
 
 1. Creates a control plane `<project>-uptest-<test name>` in the group. The first progress line is `Creating
    development control plane in Spaces`.
-2. Crossplane version: `spec.crossplane.version` or `--control-plane-version` if set; otherwise the latest
-   version matching the project's constraint (`^v2.0.0-up.0` for a v2 project). `spec.crossplane.autoUpgrade.channel`
-   applies here.
+2. Crossplane version: `--control-plane-version` if set, else the test's `spec.crossplane` (a channel without
+   `version` gets the channel's version, ignoring the project's constraint), else the latest version matching
+   the project's constraint (`^v2.0.0-up.0` for a v2 project).
 3. Pushes the built package to the repository, applies `initResources`, installs the Configuration and waits
    for it, then applies `extraResources` without waiting.
 4. Applies the manifests and asserts `defaultConditions` within `timeoutSeconds`.
