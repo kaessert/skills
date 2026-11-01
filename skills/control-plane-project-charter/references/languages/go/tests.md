@@ -58,8 +58,8 @@ Three tests for the function template in [`functions.md`](functions.md): one per
 absence guard on the composite) and one observed-state test that drives a status field. Adapt the helpers; keep
 the shape. The status test asserts the bucket too: a test that asserts only the composite stays green if that
 branch stops composing anything. The shipped-example test (charter `evidence.md`, Coverage) sets
-`spec.XrPath = ptr.To("examples/<…>.yaml")` and leaves `Xr` nil: with both set, `up` silently renders the
-inline `Xr`. The path resolves from the project root, like `compositionPath`.
+`spec.XrPath = ptr.To("examples/<…>.yaml")` and leaves `Xr` nil: with both set, `up test run` fails
+validation. The path resolves from the project root, like `compositionPath`.
 
 ```go
 // Package main generates the composition tests for Bucket.
