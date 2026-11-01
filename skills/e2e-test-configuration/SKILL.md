@@ -75,7 +75,7 @@ at the first failure:
    ```bash
    grep -rhoE 'UP_[A-Z0-9_]+' tests/e2etest-*/ | sort -u
    # list every name the run needs: the UP_* above and the inputs of a built one
-   for v in UP_<NAME> AWS_<NAME>; do [ -n "${!v:-}" ] || echo "MISSING: $v"; done
+   for v in UP_<NAME> AWS_<NAME>; do [ -n "$(printenv "$v")" ] || echo "MISSING: $v"; done
    ```
 
    KCL and Python programs see only `UP_`-prefixed variables and no `~/.aws`; Go and

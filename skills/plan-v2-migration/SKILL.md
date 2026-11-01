@@ -51,7 +51,7 @@ that and stop. If the project is partly migrated, plan only what is left and say
 yq '.metadata.name' upbound.yaml
 find apis -name definition.yaml | sort                      # XRDs
 find apis -name composition.yaml | sort                     # compositions
-ls -1d functions/*/ tests/test-*/ tests/e2etest-*/ 2>/dev/null
+find functions tests -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort
 ls -1 examples/ 2>/dev/null
 ```
 
