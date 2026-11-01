@@ -106,7 +106,7 @@ token. A repository it creates is **private** unless `--public` is passed. It ne
 existing repository.
 
 `--public` ("Create new repositories with public visibility") is accepted by `up test run`,
-`up project push`, `up project run` and `up project simulate create`.
+`up project push`, `up project run`, `up project simulate` and `up project simulation create`.
 
 | Repository | Without `--public` | With `--public` |
 |---|---|---|
