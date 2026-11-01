@@ -140,7 +140,8 @@ Upjet gives some list fields misleadingly **singular** names — `attribute`,
 
 ## Namespaces, connection details, ProviderConfig readiness
 
-- **Namespaces:** charter §5.
+- **Namespaces:** omit `metadata.namespace` on everything a namespaced XR composes, child XRs
+  and Secrets included (charter §5).
 - **Connection details:** a v2 XR publishes none (no `writeConnectionSecretsToNamespace`), so
   compose the Secret yourself from the observed resources' details, read by composition key.
   When they arrive, and what a render shows: charter §5 and
