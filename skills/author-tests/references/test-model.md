@@ -124,9 +124,7 @@ Charter §8 has the rule.
 
 ### 4. Designing coverage without reading the XRD's defaults
 
-A test's input is not the XR you wrote but the XR **after the XRD's defaults have been
-applied**. A field you omitted to exercise the "unset" branch is not unset if the XRD gives it
-a `default`, and the branch you meant to cover never runs.
+The render applies the XRD's defaults first (charter §2).
 
 Read the XRD before choosing the shapes to test:
 
