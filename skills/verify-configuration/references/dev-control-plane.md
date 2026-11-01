@@ -37,10 +37,8 @@ kubectl -n crossplane-system get secrets | grep -i pull
 
 If the control plane can pull, run it on the Space: that is the environment they chose.
 
-**4. If the pre-flight says it will wedge, hand the decision back.** Do not fall back to
-`--local` and do not pick an option: they connected to that Space on purpose. Interactive, put
-the choice to the user; unattended, report these three options and their consequences to your
-caller and stop.
+**4. If the pre-flight says it will wedge, hand the decision back** (SKILL.md Phase 5, Never),
+with what each option costs:
 
 | Option | Command | What it costs them |
 |---|---|---|
