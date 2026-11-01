@@ -78,11 +78,11 @@ specified in the current context") omits the last two steps.
 
 ## `--kubeconfig` is an input
 
-`--kubeconfig` ("Override default kubeconfig path") names a file `up` **reads** and
-never writes. A missing file is rejected at parse time. A file that exists but does not parse
-resolves no Space, so the run silently goes local (*observed*: a leftover file holding an error string
-turned a Space run into a local one). Write it fresh in this run and check it parses before passing
-it:
+`--kubeconfig` ("Override default kubeconfig path") names a file `up` **reads** (`up project run`
+also writes it, below). A missing file is rejected at parse time. A file that exists but does not
+parse resolves no Space, so the run silently goes local (*observed*: a leftover file holding an
+error string turned a Space run into a local one). Write it fresh in this run and check it parses
+before passing it:
 
 ```bash
 KCFG=$(mktemp -t kubeconfig.XXXXXX)
@@ -94,9 +94,10 @@ echo "kubeconfig: $KCFG"   # pass this path as a value: the variable is gone by 
 Once the run has exited and you are done reading through it, `rm -f <kubeconfig>`: it is this run's
 leftover too ([§9](../../SKILL.md#9-never-create-infrastructure-as-a-side-effect)).
 
-`up project run` also **rewrites** the current kubeconfig context to the dev control plane it
-created, unless `--no-update-kubeconfig`. After a failed run it can point at a different control
-plane than the one you are diagnosing (*observed*): run `up ctx .` before believing `kubectl`.
+`up project run` also **rewrites** the kubeconfig's current context (the `--kubeconfig` file, if
+given) to the dev control plane it created, unless `--no-update-kubeconfig`. After a failed run it
+can point at a different control plane than the one you are diagnosing (*observed*): run `up ctx .`
+before believing `kubectl`.
 
 ## Repository visibility and `--public`
 
