@@ -161,4 +161,5 @@ Three things that will skew a count if you ignore them:
   `lastSyncTime` was three months old, and 70 records had synced that day while
   30 trailed back over the previous three months, so a stale record beside a
   fresh one is normal. `controlplanes`, `spaces`, `realms`,
-  `typedefinitions` and `crossplanepackages` carry no `hub` block at all.
+  `typedefinitions` and `crossplanepackages` carry no `hub` block at all; for
+  all five, say the view may be stale.
