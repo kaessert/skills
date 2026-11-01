@@ -327,6 +327,12 @@ teardown() { teardown_stubs; }
   grep -q "catalog.hub.upbound.io" "$ARGV_LOG"
 }
 
+@test "hub-health still reports when a feature-gated resource is off" {
+  HUB_STUB_404=crossplanepackages run "$SKILL_DIR/scripts/hub-health"
+  [ "$status" -eq 0 ]
+  [ "$(echo "$output" | sed -n '/^{/,$p' | jq -r '.packages.total')" = "null" ]
+}
+
 @test "hub-stats builds a resourcestats query body" {
   run "$SKILL_DIR/scripts/hub-stats" kind controlPlane -- ready=False controlPlanes=a,b
   [ "$status" -eq 0 ]

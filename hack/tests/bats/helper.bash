@@ -151,6 +151,10 @@ case "\$path" in
   /apis/fleet.hub.upbound.io/*)           body="\$(mk_list "\$fleet_resources")" ;;
   /apis/iam.hub.upbound.io/*)             body="\$(mk_list "\$iam_resources")" ;;
 esac
+# A feature-gated resource that is off: set HUB_STUB_404=<resource> in a test.
+case "\$path" in
+  */"\${HUB_STUB_404:-unset}") body='{"kind":"Status","code":404}'; [ -n "\$out" ] && printf '%s\n' "\$body" > "\$out"; exit 22 ;;
+esac
 if [ -n "\$out" ]; then printf '%s' "\$body" > "\$out"; else printf '%s' "\$body"; fi
 EOF
   chmod +x "$STUB_DIR/curl"
