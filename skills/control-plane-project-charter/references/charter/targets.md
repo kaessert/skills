@@ -21,7 +21,8 @@ The context decides, not a flag (`internal/ctp`, `EnsureDevControlPlane`):
 3. Otherwise → local KIND, without saying so.
 
 `--control-plane-group` does not select a Space: from a context outside any Space, a run passing it
-still goes local. The first progress line names the result:
+still goes local. The first progress line names the result (a reused Space control plane
+prints neither):
 
 ```text
 Creating local development control plane...          <- local KIND
