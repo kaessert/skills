@@ -87,7 +87,8 @@ For each function, in the plan's order:
 
 3. **What no test turned red.** A plan item whose change no updated test detected — a deleted
    `providerConfigRef`, a mapped `deletionPolicy` — gets a test, proven by mutation
-   (`control-plane-project-charter/references/charter/tdd.md`), or is reported as not covered.
+   (`control-plane-project-charter/references/charter/tdd.md`). Only what no render reaches is
+   reported as not covered (`control-plane-project-charter` §3).
 
 E2E tests are updated after the functions they exercise, with the same test brief minus the
 RED step: they run in stage 7.
