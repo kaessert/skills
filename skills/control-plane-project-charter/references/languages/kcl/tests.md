@@ -5,7 +5,7 @@ suite must contain is in [`charter/evidence.md`](../../charter/evidence.md#cover
 the KCL index is [`../kcl.md`](../kcl.md).
 
 A KCL test module ends with `items = [...]`: that list is what `up` reads. Defining `_items` and
-never assigning `items` produces no tests. Paths in a test (`compositionPath`, `xrdPath`,
+never assigning `items` fails `Parsing tests`. Paths in a test (`compositionPath`, `xrdPath`,
 `xrPath`) are resolved from the project root, as in every language.
 
 ## Composition test
