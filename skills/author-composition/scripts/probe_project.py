@@ -96,14 +96,14 @@ def print_fields(version_file: Path, kind: str) -> None:
     classes = class_fields(version_file)
     fp = classes.get("ForProvider")
     if fp is None:
-        # An XR has no ForProvider — its authored surface is Spec. Show that instead of
+        # An XR (or another non-managed Kind) has no ForProvider — show Spec instead of
         # reporting nothing, which reads as "this Kind has no fields".
         spec = classes.get("Spec")
         if spec is None:
             print(f"      (no ForProvider and no Spec class in {version_file.name} — "
                   f"read the file directly)")
             return
-        print(f"      no ForProvider (this is an XR, not a managed resource)")
+        print(f"      no ForProvider (an XR or another Kind that is not a managed resource)")
         print(f"      Spec fields ({len(spec)}):")
         for name, typ in spec:
             print(f"        {name}: {typ}")
