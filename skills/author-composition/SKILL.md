@@ -147,8 +147,8 @@ the RED→GREEN transition, not only the final green.
 The language file has the bootstrap and the syntax. Language-independent, in order:
 
 1. Parse the observed XR with the language's required bootstrap (Python needs
-   `struct_to_dict`; skipping it fails *silently* on current Up CLI versions. Go: the generated
-   models are not `runtime.Object`s, so convert through JSON, in and out).
+   `struct_to_dict`; skipping it fails at model construction (`AttributeError: get`). Go: the
+   generated models are not `runtime.Object`s, so convert through JSON, in and out).
 2. Create managed resources per binding rule 4.
 3. Convert flexible maps to the language's plain map type before assigning them.
 4. Extract connection details by **composition key**, not by resource name.
