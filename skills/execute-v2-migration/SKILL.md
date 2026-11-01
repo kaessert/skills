@@ -86,8 +86,9 @@ brief (interactive: offer it), then stop and report.
 ## Stage 6: Renames
 
 Only the renames the plan lists, which follow a deliberate Kind rename; `git mv`, then
-`functionRef.name` and `step`. **Checkpoint:** `up project build` succeeds. Otherwise stop and
-report.
+`functionRef.name`. **Checkpoint:** `up test run "tests/test-*"` passes (`up project build` does
+not check `functionRef`; a render fails on a stale one with `unknown function`). Otherwise stop
+and report.
 
 ## Stage 7: Verification
 

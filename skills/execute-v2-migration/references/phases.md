@@ -99,8 +99,8 @@ Only those the plan lists, which follow a deliberate Kind rename:
 ```bash
 git mv functions/<old> functions/<new>
 git mv tests/<old> tests/<new>
-# then functionRef.name and step in every composition that calls the function
-up project build
+# then functionRef.name in every composition that calls the function
+up test run "tests/test-*"
 ```
 
 ## Stage 7: Verification
@@ -208,7 +208,7 @@ Add `with --public` only when the user chose it; without a target the E2E skill 
 | No plan | Stop: run `plan-v2-migration` first. |
 | Branch `migrate-to-v2` exists, locally or on the remote | A previous run. Stage 0 checks it out, tracking the remote one, and resumes with `continue` (interactive: ask first). Never delete it without the user's say-so. |
 | `up project build` fails in stage 1 | Check the models for the `.m.` groups (stage 1 table), run `up dep update-cache` again and rebuild. Still no `.m.` models: remove the generated `.up/` (gitignored, the build regenerates it) and rebuild. Still failing: stop and report the dependency versions. |
-| `up project build` fails in stage 6 | A rename missed a reference: check that `functionRef.name` and `step` in every composition match the new directory. Still failing: stop and report. |
+| `unknown function` in stage 6 | A rename missed a reference: check every composition's `functionRef.name` against the new directory (`control-plane-project-charter/references/charter/generators.md`). Still failing: stop and report. |
 | An edit's target is not where the plan says | Re-read the file. Already v2: tick it. Otherwise stop and report the file and item. |
 | A test sub-agent cannot get RED for the right reason | The test or the plan item is wrong: report it; do not migrate the function against it. |
 | A sub-agent reports FAILURE | One retry, with the failure in the brief (interactive: offer it). Fails again: stop and report; interactive options are retry, skip (fix later by hand), abort. |

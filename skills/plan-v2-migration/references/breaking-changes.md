@@ -280,8 +280,8 @@ spec:
 ## Directory and function names
 
 Keep them: `functions/xnetwork/` and `tests/test-xnetwork-basic/` work in v2. A function's
-directory name is part of its published package name and must match `functionRef.name` and
-`step` in the composition, so renaming one publishes a new package. Rename only together with a
+directory name is part of its published package name and must match `functionRef.name` in the
+composition, so renaming one publishes a new package. Rename only together with a
 deliberate Kind rename, and never add a language suffix (`-python`, `-kcl`, `-go`).
 
 ## Installed v1 APIs
