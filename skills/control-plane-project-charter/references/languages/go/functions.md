@@ -1,9 +1,6 @@
 # Go: composition functions
 
-Imports and the `go.mod` wiring are in [`../go.md`](../go.md#imports-and-models). The models are on
-disk under `.up/go/models/io/upbound/m/<provider>/<service>/<version>/<kind>.go` (no `dev.upbound.io`
-level). What a v2 managed resource needs is in
-[`control-plane-project-charter` §5](../../../SKILL.md#5-crossplane-v2-what-a-composed-resource-actually-needs).
+Imports and the `go.mod` wiring are in [`../go.md`](../go.md#imports-and-models).
 
 The scaffold facts below were observed on `up` v0.55.0, which pins `function-sdk-go` v0.5.0; every SDK name
 was checked against that version's source. The function template passes the three tests in
@@ -21,8 +18,7 @@ was checked against that version's source. The function template passes the thre
 | `fn_test.go` | `TestRunFunction` with an **empty `cases` table** | add cases before you trust it. As generated, `go test` prints `ok` and runs nothing, the same vacuous pass as the stub test in charter §8 |
 | `go.mod` | `function-sdk-go v0.5.0`, plus the models `require` and `replace` | keep the `replace` ([`../go.md`](../go.md#gomod-the-models-replace)) |
 
-Compile with `go vet ./...` or `go build -o /dev/null ./...`, never plain `go build ./...` (Failure modes,
-below), and gitignore `functions/<n>/<n>`.
+Gitignore `functions/<n>/<n>` (Failure modes, below).
 
 ## function-sdk-go v0.5: the calls a composition needs
 
