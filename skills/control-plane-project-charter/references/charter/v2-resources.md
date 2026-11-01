@@ -81,10 +81,9 @@ spec:
               bucketArn: {type: string}
 ```
 
-The fields sit directly under `spec` here, as in author-configuration-package's XRD template and
-the function templates (`xr.Spec.Region` in Go). Nesting them under `spec.parameters`, as many
-existing APIs do, is equally valid: the project's spec and its existing XRDs decide, and the
-function and the tests follow the XRD.
+The fields sit directly under `spec` here, as in the function templates (`xr.Spec.Region` in
+Go). Nesting them under `spec.parameters`, as many existing APIs do, is equally valid: the
+project's spec and its existing XRDs decide, and the function and the tests follow the XRD.
 
 An existing v1 API keeps its Kind when migrated, `X` prefix included: a new Kind is a new API
 ([`xrd-design.md`](xrd-design.md)).
