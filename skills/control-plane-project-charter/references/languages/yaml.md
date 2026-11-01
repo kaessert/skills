@@ -92,6 +92,7 @@ spec:
     kind: ControlPlane
     metadata:
       name: test-cp
+      namespace: default
     spec:
       parameters:
         id: test-cp
