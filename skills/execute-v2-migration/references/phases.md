@@ -239,5 +239,5 @@ Assumptions made: [from the plan and from this run]
 Not done: [unticked items, with why]
 Rollout risk: [from the plan]
 
-Next: review `git diff main...migrate-to-v2`, commit, open a pull request.
+Next: review `git status` and `git diff main`, commit, open a pull request.
 ```
