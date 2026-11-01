@@ -179,7 +179,7 @@ to pass: before you call an error terminal, read
 [troubleshooting.md](references/troubleshooting.md#transient-or-terminal).
 
 **Stuck** = no new log output for the threshold from Phase 3. First check the resource is not still `Creating`
-(`crossplane beta trace`); slow cloud resources (NAT gateways, RDS) are normal. Otherwise investigate with the
+(`crossplane resource trace`); slow cloud resources (NAT gateways, RDS) are normal. Otherwise investigate with the
 brief in [troubleshooting.md](references/troubleshooting.md): hand it to a sub-agent to keep your context
 small, or follow it yourself. The target's reference says how to reach the control plane while it exists.
 Stop the run only if the investigation finds a terminal cause; otherwise let `timeoutSeconds` end it.

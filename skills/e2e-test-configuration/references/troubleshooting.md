@@ -35,7 +35,7 @@ created, and `kubectl describe xrd <name>` says why (`control-plane-project-char
 
 ## Resources under test
 
-Kinds, names and namespaces of the test's manifests, for `crossplane beta trace` and the brief below. Match
+Kinds, names and namespaces of the test's manifests, for `crossplane resource trace` and the brief below. Match
 the test directory's language. Select only `spec.manifests`: `extraResources` carry the credential, and it must
 not land in your output.
 
@@ -94,7 +94,7 @@ Steps:
 3. Resource status:
    kubectl get <kind> <name> -n <namespace> -o yaml --kubeconfig <path>
    kubectl get managed -o wide --kubeconfig <path>
-   KUBECONFIG=<path> crossplane beta trace <kind> <name> -n <namespace> -o wide
+   KUBECONFIG=<path> crossplane resource trace <kind> <name> -n <namespace> -o wide   # before v2.3: beta trace
 
 4. Events:
    kubectl get events -n <namespace> --sort-by='.lastTimestamp' --kubeconfig <path> | tail -50
