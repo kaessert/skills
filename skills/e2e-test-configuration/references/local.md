@@ -1,8 +1,7 @@
 # Running E2E on a local kind control plane (`--local`)
 
-Read before running `up test run --e2e --local`. [SKILL.md](../SKILL.md) has what both targets share:
-preconditions, the run idiom, stuck detection and the report. Facts below come from the up v0.55.0 source and
-runs, and may change between versions.
+Read before running `up test run --e2e --local`. [SKILL.md](../SKILL.md) has what both targets share.
+Facts below come from the up v0.55.0 source and runs, and may change between versions.
 
 ## Preconditions
 
