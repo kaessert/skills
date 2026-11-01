@@ -74,6 +74,20 @@ teardown() { teardown_stubs; }
   grep -q -- "--disable" "$ARGV_LOG"
 }
 
+@test "hub-curl refuses a token-exposing flag bundled with others" {
+  # curl reads -sv as -s -v, and -v prints the Authorization header.
+  run "$SKILL_DIR/scripts/hub-curl" /apis -sv
+  [ "$status" -eq 2 ]
+  ! grep -q "^curl " "$ARGV_LOG"
+}
+
+@test "hub-curl passes a short option's attached value through" {
+  # The rest of -XPOST is the method, not more flags.
+  run "$SKILL_DIR/scripts/hub-curl" /apis -XPOST
+  [ "$status" -eq 0 ]
+  grep -q -- "-XPOST" "$ARGV_LOG"
+}
+
 # --- TLS flags -------------------------------------------------------------
 
 @test "hub-curl passes no TLS flags when neither variable is set" {
