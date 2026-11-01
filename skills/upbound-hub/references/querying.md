@@ -88,9 +88,8 @@ is broken rather than only that it is.
 
 ## Pagination
 
-`?page=N&pageSize=S`, one-indexed. Not Kubernetes `limit`/`continue` — there is
-no continue token, so **`hub-kubectl get` on a large collection silently reports
-one page as the whole list**. Use `hub-list` or `hub-curl` for reads.
+`?page=N&pageSize=S`, one-indexed, with no continue token: read with `hub-list` or
+`hub-curl`, never `hub-kubectl get` (SKILL.md, "Reading through kubectl").
 
 `pageSize` is capped at 100.
 
