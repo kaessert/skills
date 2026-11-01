@@ -8,7 +8,7 @@ references point here for it. When to write tests in YAML rather than the compos
 | | |
 |---|---|
 | Scaffold a test | `up test generate <n> --language yaml` (add `--e2e`) |
-| Run one | `up test run "tests/<n>"` |
+| Run one | `up test run "tests/test-<n>"` |
 
 - **No imports.** The `.m.` lives in the `apiVersion` string (`s3.aws.m.upbound.io/v1beta1`,
   `kubernetes.m.crossplane.io/v1alpha1`, `helm.m.crossplane.io/v1beta1`).
