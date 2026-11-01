@@ -281,13 +281,14 @@ package name.
   formatting only: no dependency or version constraint changed, other than the legacy-entry
   rewrite above (the same package and constraint, in the new shape).
 - **External pipeline functions must be declared dependencies.** Embedded functions (built from
-  `functions/`) are wired automatically. An external `functionRef`
-  (`crossplane-contrib-function-auto-ready`, `function-patch-and-transform`) missing from
-  `dependsOn` or the cache makes `up test run`'s render fail with
+  `functions/`) are wired automatically. An external `functionRef` (its dependency's
+  `<org>-<repo>`: `crossplane-contrib-function-patch-and-transform`) missing from `dependsOn` or
+  the cache makes `up test run`'s render fail with
   `unknown function … is it listed in the render input?`. Fix it by declaring the dependency,
   not by deleting a step the project needs: declared external functions do render. The one step
-  to delete is the duplicate auto-ready step of Phase 5. An embedded function whose
-  `functionRef.name` departs from the generated one gives the same error
+  to delete is the duplicate auto-ready step of Phase 5. Any other `functionRef.name` (a bare
+  `function-patch-and-transform`, or an embedded one departing from the generated name) gives
+  the same error, even when declared
   (`control-plane-project-charter/references/charter/generators.md`).
 
 Writing a ManagedResourceActivationPolicy, or running `up dep add --api crossplane:<tag>`:
