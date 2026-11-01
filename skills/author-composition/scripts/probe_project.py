@@ -208,8 +208,9 @@ def crossplane_generation(root: Path) -> str:
 def version_key(version: str) -> tuple[int, int, int]:
     """Sort key giving Kubernetes API-version precedence, newest first.
 
-    v1 > v2beta1 is wrong; the real order is by major, then stability (ga > beta > alpha),
-    then the stability revision. Returned negated so plain ascending sort puts newest first.
+    Stability first (ga > beta > alpha), then major, then the stability revision:
+    v2, v1, v2beta1, v1beta1, as apimachinery's CompareKubeAwareVersionStrings orders them.
+    Returned negated so plain ascending sort puts newest first.
     """
     m = re.fullmatch(r"v(\d+)(?:(alpha|beta)(\d+))?", version)
     if not m:
@@ -217,7 +218,7 @@ def version_key(version: str) -> tuple[int, int, int]:
     major = int(m.group(1))
     stage = {None: 2, "beta": 1, "alpha": 0}[m.group(2)]
     rev = int(m.group(3) or 0)
-    return (-major, -stage, -rev)
+    return (-stage, -major, -rev)
 
 
 def model_group(dotted: str) -> str:
