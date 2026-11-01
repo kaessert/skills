@@ -166,9 +166,9 @@ and so cannot hit that row — but is not the Space they chose, and has its own 
 ## Teardown and leftovers
 
 - **E2E** tears its control plane down after every test that got one, pass or fail, unless
-  `spec.skipDelete: true` or `--skip-control-plane-cleanup`. On `--local`, a failure while creating
-  the control plane after kind has created the cluster, or a panic (an `E2ETest` without
-  `timeoutSeconds`), skips teardown silently. The cluster, its registry container and its registry directory stay behind (observed
+  `spec.skipDelete: true` or `--skip-control-plane-cleanup`. A failure while creating the control
+  plane (on `--local`, once kind has created the cluster), or a panic (an `E2ETest` without
+  `timeoutSeconds`), skips teardown silently. A local run's cluster, registry container and registry directory stay behind (observed
   with up v0.55.0; e2e-test-configuration's `local.md`, Leaks). kind cleans up after a failure
   inside its own create.
 - **`up project run`** leaves its control plane running. `up project stop` from the project root

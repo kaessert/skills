@@ -70,7 +70,8 @@ up test run "tests/e2etest-<n>" --e2e --control-plane-group="<group>" --kubeconf
 3. Pushes the built package to the repository, applies `initResources`, installs the Configuration and waits
    for it, then applies `extraResources` without waiting.
 4. Applies the manifests and asserts `defaultConditions` within `timeoutSeconds`.
-5. Tears down after every test, pass or fail, unless `spec.skipDelete: true` or `--skip-control-plane-cleanup`.
+5. Tears down after every test, pass or fail, unless `spec.skipDelete: true` or `--skip-control-plane-cleanup`;
+   a failed control-plane creation or a panic (no `timeoutSeconds`) leaves the control plane in the group.
 
 **Timings:** 30–40 minutes per test was normal in earlier runs of this skill on a Space; not re-measured with
 up v0.55.0.
