@@ -88,8 +88,8 @@ apiextensions.crossplane.io/v2` and `XR connection secrets aren't supported in
 apiextensions.crossplane.io/v2`. `defaultCompositeDeletePolicy` only governs claims; remove it
 too. The schema under `versions[]` carries over, apart from the parameters in
 [deletionPolicy](#deletionpolicy) and [Secret references](#secret-references). Schema quality
-(open-ended maps such as tags as `additionalProperties`, `required`, `status`) is
-`control-plane-project-charter/references/charter/xrd-design.md`.
+(`required`, `status`) is `control-plane-project-charter/references/charter/xrd-design.md`;
+open-ended maps such as tags are `additionalProperties` (author-configuration-package's SKILL.md).
 
 ## Kind and the X prefix
 
