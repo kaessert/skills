@@ -83,9 +83,9 @@ project started as: the templates differ
 Make sure the XRD and a composition exist: the test points at them. Write the XRD yourself
 (`author-configuration-package`;
 `control-plane-project-charter/references/charter/v2-resources.md` has the v2 skeleton).
-Scaffold the composition with `up composition generate`, which emits only an auto-ready step,
-and wire your function in with `up function generate <n> <composition-path>`. Leave the
-function body empty or unchanged.
+Scaffold the composition with `up composition generate`, which does not wire in your function
+(`control-plane-project-charter/references/charter/generators.md`), and wire it in with
+`up function generate <n> <composition-path>`. Leave the function body empty or unchanged.
 
 `control-plane-project-charter` §2 has the general table. The composition-specific additions:
 
