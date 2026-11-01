@@ -63,11 +63,13 @@ scripts/hub-list resources 100 \
      | "\(.type)=\(.reason): \(.message)"] | join("; "))"'
 ```
 
-Filter out paused resources, which are not broken:
+Filter out paused resources, which are not broken, by reason: a paused managed resource's
+condition carries no message.
 
 ```bash
-scripts/hub-list resources 100 \
-  'filter=conditions.synced.status == "False" && !conditions.synced.message.matches("(?i)paused")'
+scripts/hub-list resources 100 'filter=conditions.synced.status == "False"' \
+| jq '[.[] | select(any(.status.conditions[]?;
+    .type == "Synced" and .reason == "ReconcilePaused") | not)]'
 ```
 
 ## "What changed recently?"
