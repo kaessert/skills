@@ -69,16 +69,17 @@ spec:
           spec:
             type: object
             properties:
-              region: {type: string}
-              retentionDays: {type: integer, default: 90}
+              region: {type: string, description: Region to create the bucket in}
+              retentionDays: {type: integer, default: 90, description: Days to keep objects}
               tags:                              # an open-ended map, not fixed properties
                 type: object
+                description: Tags applied to the bucket
                 additionalProperties: {type: string}
             required: [region]
           status:                                # model it, or your function cannot report
             type: object
             properties:
-              bucketArn: {type: string}
+              bucketArn: {type: string, description: The bucket's cloud identifier}
 ```
 
 The fields sit directly under `spec` here, as in the function templates (`xr.Spec.Region` in
