@@ -114,7 +114,8 @@ def print_fields(version_file: Path, kind: str) -> None:
 
     # Cross-resource references, anywhere in the module (they are often nested).
     # Spec-level refs are not cross-resource references to author: providerConfigRef is
-    # API-server-defaulted (setting it is a defect), and connection-secret refs are
+    # API-server-defaulted (setting it is a defect unless the right config is not
+    # ClusterProviderConfig/default), and connection-secret refs are
     # unrelated. matchControllerRef is a selector's own knob, not a field you set.
     SKIP_CLASSES = {"Spec", "ProviderConfigRef", "WriteConnectionSecretToRef",
                     "PublishConnectionDetailsTo", "ProviderConfigRefPolicy"}
