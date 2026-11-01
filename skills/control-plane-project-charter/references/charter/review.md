@@ -35,8 +35,10 @@ code, tests, the package — beyond reading the diff. The rules behind them are 
 - An entry naming only `kind` passes against any resource of that kind: the fields the change
   adds are asserted, and every `status` field the function writes is asserted on the composite.
 - No test program for a declarative file (the XRD surface, `examples/`, an MRAP,
-  `upbound.yaml`; §3). A program under `tests/` that checks repo files and exits non-zero is a
-  linter, not a test: it adds zero tests and, failing, stops the run at `✗ Parsing tests`. What
+  `upbound.yaml`; §3), but each CEL rule the change writes was proven on an API server
+  ([`xrd-design.md`](xrd-design.md#prove-the-schema-on-a-control-plane)). A program under
+  `tests/` that checks repo files and exits non-zero is a linter, not a test: it adds zero tests
+  and, failing, stops the run at `✗ Parsing tests`. What
   no render reaches is covered by the build or reported uncovered (author-tests, "Checking what is not a render").
 - An `E2ETest` that differs from another only in its name covers nothing new and doubles the
   cloud run (author-tests' `e2e.md`).

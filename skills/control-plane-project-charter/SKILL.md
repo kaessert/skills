@@ -118,6 +118,9 @@ Scaffolding, `upbound.yaml` metadata, dependencies, the XRD, an MRAP and the exa
 declarative: `up project build`, `author-configuration-package/scripts/check_xrd_schema.py` (in
 that skill's directory, not a project path) and the composition tests that use them check
 those. Write no test program for them, and don't copy a skill's script into the project.
+Except the XRD's CEL rules: only an API server compiles and runs them, so prove each on one
+in the change that writes it
+([`charter/xrd-design.md`](references/charter/xrd-design.md#prove-the-schema-on-a-control-plane)).
 
 **Why:** watching a test fail first makes a coverage claim checkable.
 

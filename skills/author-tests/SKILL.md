@@ -98,6 +98,7 @@ writing a test: it carries the templates and the silent failure modes.
      stays uncovered unless the project's gate checks it (charter §4: say what you did not
      verify). Through `xrdPath` the render defaults the XR; it does not reject one that breaks
      `required`, an enum or the status schema, so an XRD mutation there stays green (up v0.55.0).
+     Nor does it compile CEL: prove the XRD's rules on an API server (charter §3).
 
 3. **Organise:**
 

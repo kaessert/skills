@@ -231,16 +231,19 @@ What the check deliberately ignores: **kind stutter** (`repositoryClass` is a go
 
 ## Prove the schema on a control plane
 
-A schema that parses is not a schema that works. The API server compiles CEL expressions, not your YAML parser, so a rule with a typo is invisible until something applies against it. `--dry-run=server` exercises the whole admission path and writes nothing:
+A schema that parses is not a schema that works. Only the API server compiles CEL; `up project build`, `check_xrd_schema.py` and composition tests with `xrdPath` pass a broken rule. Crossplane accepts the XRD and reports the CRD it cannot create only in a Warning event, so wait for `Established`. `--dry-run=server` then exercises the whole admission path and writes nothing:
 
 ```bash
 kubectl apply -f apis/<resource>/definition.yaml
+kubectl wait --for=condition=Established xrd/<name>   # times out: kubectl describe xrd <name>
 kubectl apply --dry-run=server -f /tmp/bad-xr.yaml     # must be REJECTED, and say why
 kubectl apply --dry-run=server -f examples/<r>.yaml    # must be ACCEPTED
 kubectl patch <kind> <name> -n <ns> --type=merge --dry-run=server \
   -p '{"spec":{"<immutable-field>":"other"}}'          # must be REJECTED
 ```
 
-Write one rejection case per rule, plus a valid control that must pass. A suite where everything is rejected proves nothing: a schema that rejects everything passes it too.
+Write one rejection case per rule, plus a valid control that must pass: a schema that rejects everything passes a suite of rejections. A transition rule takes three updates of a stored object: a change and an add or remove (optional field) are rejected, an unrelated update is accepted.
+
+Without a control plane, a throwaway `kind` cluster with a CRD carrying the XRD's group, names and version schemas (one `storage: true`) gives the same verdict.
 
 Then read `kubectl get` output once, with real objects in it. Duplicate printer columns, a defaulted field that did not default, and a status that never populates are all invisible in the source and obvious in the table.
