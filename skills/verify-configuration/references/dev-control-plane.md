@@ -49,7 +49,8 @@ caller and stop.
 | **B. Publish the repository** | `up project run --public --timeout=20m` | **Permanently publishes their package**, and does not change a repository that already exists (`control-plane-project-charter/references/charter/targets.md`). A disclosure decision, never made on their behalf |
 | **C. Local KIND control plane** | `up project run --local --timeout=20m` | Nothing is pushed, so the pull failure cannot occur, and it still creates real cloud resources through their provider credentials. But it is not the Space they pointed you at, and Space-specific behaviour goes uncovered |
 
-**5. Run it streaming.** Let the output stream, or `tee` it to a file.
+**5. Run it streaming.** Let the output stream, or `tee` it to a file (exit code:
+`${PIPESTATUS[0]}`/`$pipestatus[1]`, charter §4).
 
 **6. If it wedges anyway**, follow the next section. Another blind attempt costs another ~10
 minutes and usually fails the same way.
