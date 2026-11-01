@@ -128,7 +128,7 @@ Then edit only the logic files. Two limits:
 - **The CLI has no embedded templates.** `up test generate --language python` in an embedded
   project writes an SDK test, so the tree ends up with both layouts. In an embedded project,
   copy an existing test directory instead.
-- **`.up/python` must exist before `up function generate` / `up test generate`.** The
+- **`.up/python` must exist before `up function generate`.** The
   `crossplane-models` dependency is written into the new `pyproject.toml` only when the schemas
   already exist; `up project build`, `up dependency add` and `up xrd generate` create them.
   Otherwise add `"crossplane-models @ file:./../../.up/python"` to `dependencies` yourself (the
