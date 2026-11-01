@@ -40,7 +40,7 @@ the test directory's language. Select only `spec.manifests`: `extraResources` ca
 not land in your output.
 
 ```bash
-# Go (tests/<n>/go.mod): the program prints the test YAML; it needs the UP_* inputs set
+# Go (tests/<n>/go.mod): the program prints the test YAML; set each UP_* input to a dummy value
 (cd tests/<n> && go run .) | yq -o json '.items[].spec.manifests'
 
 # KCL (tests/<n>/*.k)
@@ -54,7 +54,7 @@ kcl tests/<n>/ | yq -o json '.items[].spec.manifests'
 # flag that prints the generated test. Read kinds and names from the template.
 
 # YAML (tests/<n>/*.yaml)
-yq -o json '.items[].spec.manifests' tests/<n>/*.yaml
+yq -o json '.spec.manifests' tests/<n>/*.yaml
 ```
 
 Then:
