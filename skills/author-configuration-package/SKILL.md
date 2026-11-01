@@ -311,17 +311,18 @@ scaffold emits `Pipeline`; don't hand-edit it.
 ## Phase 6: First build
 
 `up project build` fetches any dependency missing from the cache and generates the models from
-the XRD and the dependencies; check the model tree under `.up/<language>/` exists and holds the
-Kinds and API versions you will compose. **Re-run it after every XRD change**: an edit leaves the
-models stale (a `status` field added by hand is absent from the model until a rebuild).
+the XRD and the dependencies; check the model tree under `.up/<language>/` (go-templating:
+`.up/json/`) exists and holds the Kinds and API versions you will compose. **Re-run it after
+every XRD change**: an edit leaves the models stale (a `status` field added by hand is absent
+from the model until a rebuild).
 No `.m.` models: the provider is v1.x. Any build that fails, or an XR that never gets Ready:
 [templates.md](references/templates.md#when-a-build-fails-or-the-xr-never-gets-ready).
 
 ## Phase 7: Generate the function
 
 Only after the first build: `up function generate <name> apis/<plural>/composition.yaml
---language <lang>`. It wires the models into the function only once they exist under
-`.up/<language>/`. Check its step comes before the auto-ready step in the pipeline.
+--language <lang>`. It wires the models into the function only once they exist (Phase 6). Check
+its step comes before the auto-ready step in the pipeline.
 
 Python, before you write the function body: run
 `python3 <author-composition>/scripts/setup_venv.py`, where `<author-composition>` is the
@@ -377,7 +378,7 @@ Checks for you before you report, not a report format (charter §4: report what 
 
 - Project structure created, with `upbound.yaml` metadata set before any generator ran
 - XRD written by hand, with the schema the user or spec defined, and `check_xrd_schema.py` run
-- First build generated the models (`.up/<language>/` model tree exists)
+- First build generated the models (the Phase 6 model tree exists)
 - `up function generate` created the function, its step before auto-ready
 - Final build succeeded (`.uppkg` under `_output/`)
 - No unbounded dependency: every `dependsOn` `version` caps the major you built against
