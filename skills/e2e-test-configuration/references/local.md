@@ -9,7 +9,7 @@ runs, and may change between versions.
 - **Docker must be reachable** (`docker info` exits 0). `up` creates the cluster itself through the kind
   library; you need the `kind` CLI only to look inside or clean up.
 - **List `kind get clusters` and `docker ps -a` before the run, and keep the lists.** Anything already there
-  is not this run's, even with this project's `<project>-uptest-` name (SKILL.md, Never): report it.
+  is not this run's, even with this project's `<project>-uptest-` name (SKILL.md, Never and Phase 2): report it.
 - **Don't run `up ctx`, or check a repository, `--public` or the group.** `--local` needs no context or
   profile, and it sideloads the package instead of pushing it
   (`control-plane-project-charter/references/charter/targets.md`), so a failing `up ctx . --short` is not a

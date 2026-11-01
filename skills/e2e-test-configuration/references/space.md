@@ -44,8 +44,8 @@ it *creates* public, so it fixes "does not exist yet" and changes nothing for an
   stop and report. **Never add `--public` because a run hung: it permanently publishes the user's package.**
 
 **3. Credentials.** `source: Upbound` web identity works here, and only here. Each test gets its own control
-plane named `<project>-uptest-<test>`, so a trust policy needs a wildcard subject (inference). A static Secret
-works too. Shapes: author-tests' `e2e.md` reference.
+plane named `<project>-uptest-<test>` (existing one: SKILL.md Phase 2), so a trust policy needs a
+wildcard subject (inference). A static Secret works too. Shapes: author-tests' `e2e.md` reference.
 
 ## Target flags
 

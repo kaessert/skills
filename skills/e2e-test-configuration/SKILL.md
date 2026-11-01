@@ -87,6 +87,8 @@ at the first failure:
    [space.md](references/space.md) (context, group, repository visibility). Local: run under the default
    umask (`022`), never `umask 077`; under `077` the package is never ready and the run ends in
    `context deadline exceeded` ([local.md](references/local.md#preconditions) has why and the symptom).
+5. **No control plane is named `<project>-uptest-<test>`** for a test to run (`kind get clusters`, or
+   `up ctp list --group=<group>`): `up` would reuse it and delete it at teardown. Report it instead.
 
 **If you cannot complete a precondition, stop and say so. Do not start the run.** That includes a check that
 is blocked rather than failed: a permission prompt you cannot answer, a command the sandbox refuses, a
