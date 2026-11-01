@@ -127,7 +127,9 @@ its fail message: keep both in every copy, since later runs read the program, no
 
 ## Go template (`tests/e2etest-<n>/main.go`)
 
-Compiles and parses (`✓ Parsing tests`); its spec mirrors a Go E2ETest that passed on a local control plane
+With `resourcesToItems`, the helper from the composition-test template in
+`control-plane-project-charter/references/languages/go/tests.md`, it compiles and parses
+(`✓ Parsing tests`); its spec mirrors a Go E2ETest that passed on a local control plane
 with up v0.55.0, and its `ClusterProviderConfig` entry is checked by compiling and running the program only.
 Rename the placeholders; keep the shape.
 
@@ -211,9 +213,7 @@ func fail(format string, args ...any) {
 }
 ```
 
-`resourcesToItems` is the helper from the composition-test template in
-`control-plane-project-charter/references/languages/go/tests.md`. The E2E run is
-`up test run "tests/e2etest-<n>" --e2e …`; the composition gate stays `"tests/test-*"`
+The E2E run is `up test run "tests/e2etest-<n>" --e2e …`; the composition gate stays `"tests/test-*"`
 (`control-plane-project-charter/references/charter/container.md`).
 
 ## E2E RED
