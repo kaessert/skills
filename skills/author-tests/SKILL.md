@@ -71,8 +71,8 @@ writing a test: it carries the templates and the silent failure modes.
    (`apis/*/definition.yaml`, `apis/*/composition.yaml`, the function source, the example XRs
    in `examples/*/*.yaml`) — do not ask. **Modifying a test:** read it, match its language and
    style, and understand its current assertions before you change them.
-2. **Checking what is not a render.** `up test run` evaluates `CompositionTest` and `E2ETest`
-   objects and nothing else. For the declarative files — dependencies in `upbound.yaml`, the
+2. **Checking what is not a render.** `up test run` evaluates `CompositionTest`, `OperationTest`
+   and `E2ETest` objects and nothing else. For the declarative files — dependencies in `upbound.yaml`, the
    XRD, `examples/`, a `ManagedResourceActivationPolicy` — sort what can be checked:
 
    - **What a render reaches, cover with a render.** XRD defaults reach the render through
