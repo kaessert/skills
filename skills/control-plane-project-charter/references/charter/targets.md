@@ -77,7 +77,7 @@ specified in the current context") omits the last two steps.
 
 ## `--kubeconfig` is an input
 
-`--kubeconfig` (a global flag, "Override default kubeconfig path") names a file `up` **reads** and
+`--kubeconfig` ("Override default kubeconfig path") names a file `up` **reads** and
 never writes. A missing file is rejected at parse time. A file that exists but does not parse
 resolves no Space, so the run silently goes local (*observed*: a leftover file holding an error string
 turned a Space run into a local one). Write it fresh in this run and check it parses before passing
