@@ -121,7 +121,8 @@ So: list the dependent control planes first, tell the user exactly what will be
 removed, and get explicit agreement. Do not present it as a way to rename a realm.
 
 ```bash
-scripts/hub-kubectl get controlplanes -n <realm>
+scripts/hub-list controlplanes 100 \
+  | jq -r '.[] | select(.metadata.namespace == "<realm>") | .metadata.name'
 ```
 
 ## Registration tokens
