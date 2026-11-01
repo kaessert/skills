@@ -13,10 +13,10 @@ code, tests, the package — beyond reading the diff. The rules behind them are 
 - A run that stops at `✗ Parsing tests` is a broken test, not a failing one, and never RED:
   an e2e program missing an input under a `tests/*` glob (§7), or a test program turned linter
   (below).
-- To re-run an `E2ETest`, load e2e-test-configuration and follow its Phase 2: on kind, the
-  default umask (`022`); `UP_<CLOUD>_CREDENTIALS` holds the credentials file's text in the
+- To re-run an `E2ETest`, load e2e-test-configuration and follow its Phase 2:
+  `UP_<CLOUD>_CREDENTIALS` holds the credentials file's text in the
   provider's own format (AWS: the INI profile author-tests' `e2e.md` builds, not JSON), never a
-  path to a file. Check or diff an e2e program's output only with a dummy value (`e2e.md`).
+  path to a file.
 
 ## Each new test bites
 
@@ -79,9 +79,7 @@ Run the two greps under "Grep your own function before you report" in
   field does not exist (§5).
 - Flag `providerConfigRef.kind: ProviderConfig` as a bug only when no namespaced
   `ProviderConfig` of that name exists in, or is created in, the XR's namespace.
-- A Kubernetes object embedded in `forProvider`, such as a provider-kubernetes `Object`
-  manifest, needs its own `metadata.namespace`; a missing one is a bug the composition tests
-  miss.
+- A Kubernetes object embedded in `forProvider` needs its own `metadata.namespace` (§5).
 - A function that reads a composed resource's connection details sets
   `writeConnectionSecretToRef` on that resource, and composes nothing from a missing value: a
   fallback such as `or ""` is a bug
