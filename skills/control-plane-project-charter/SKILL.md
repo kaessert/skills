@@ -254,6 +254,10 @@ namespace. Set it explicitly, normally to the XR's namespace: without it a provi
 `Object` stays `Synced=False` with `an empty namespace may not be set when a resource name is
 provided` (v1.3.3), and composition tests that assert the same omission stay green.
 
+**XR status:** to drop a key, stop writing it; never write `null`. A custom condition goes in
+the response's conditions, not desired `status.conditions`
+([why](references/charter/v2-resources.md#what-the-function-returns-for-the-xr)).
+
 **Detail:** [`charter/v2-resources.md`](references/charter/v2-resources.md) has the verified
 behaviour behind each table row, what these CRD defaults do to a render (it differs by
 language), how connection details reach a function and how to catch a missing one, when a
