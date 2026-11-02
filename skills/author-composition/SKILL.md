@@ -172,7 +172,8 @@ repeat. Before you call anything covered (charter §8):
 1. **Check provider validity**, not only v2 conformance, as charter §6 says; write the result
    in your summary.
 2. **Grep your own function** with the two greps in
-   `control-plane-project-charter/references/charter/v2-resources.md` and judge each hit rather
+   `control-plane-project-charter/references/charter/v2-resources.md#grep-your-own-function-before-you-report`
+   and judge each hit rather
    than counting them. Legitimate: a `namespace` chosen by a cluster-scoped XR or set on an
    object embedded inside `forProvider` (a provider-kubernetes `Object` manifest); a
    `providerConfigRef` where the right config is not `ClusterProviderConfig/default`, with a
