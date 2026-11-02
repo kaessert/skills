@@ -272,6 +272,11 @@ inference does to the generated model.
 first version that ships. [`charter/xrd-design.md`](references/charter/xrd-design.md) has why,
 the rules, the CEL patterns, and the `--dry-run=server` loop that proves them.
 
+**An immutable field** gets `self == oldSelf` if required, or a rule on its parent comparing its
+`has()` and value if optional: no rule runs on an absent value. Never `has(self)` or
+`has(oldSelf)`; never `self == oldSelf` on `spec`, which freezes all of it
+([`charter/xrd-design.md`](references/charter/xrd-design.md#make-destructive-edits-impossible)).
+
 ## 6. The provider schema is a lower bound, not the constraint set
 
 Namespaced APIs and `forProvider`-only are *Crossplane* correctness; they say nothing about
