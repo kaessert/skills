@@ -149,10 +149,15 @@ The language file has the bootstrap and the syntax. Language-independent, in ord
    generated models are not `runtime.Object`s, so convert through JSON, in and out).
 2. Create managed resources per binding rule 4.
 3. Convert flexible maps to the language's plain map type before assigning them.
-4. Extract connection details by **composition key**, not by resource name.
+4. Extract connection details by **composition key**, not by resource name; open
+   `control-plane-project-charter/references/charter/v2-resources.md#connection-details-reach-a-function-only-through-writeconnectionsecrettoref`
+   now.
 5. Mark a composed ProviderConfig — anything auto-ready cannot judge — ready explicitly.
 6. Give each optional resource its **own conditional block** rather than another early
    return (patterns.md: the guard-clause chain).
+7. Before you write XR status or conditions, open
+   `control-plane-project-charter/references/charter/v2-resources.md#what-the-function-returns-for-the-xr`
+   now.
 
 For iterating on a crash rather than an assertion, use the fast tier where the language
 offers one (Python: `unittest` in `functions/<n>/tests/`; Go: `go test ./...` in
