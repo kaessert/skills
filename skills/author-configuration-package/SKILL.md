@@ -123,9 +123,10 @@ anything else (`control-plane-project-charter/references/charter/generators.md`)
 
 ## Phase 3: Write the XRD, and check its design
 
-**Write the XRD yourself** (charter §5 has the reason,
-`control-plane-project-charter/references/charter/v2-resources.md` the v2 skeleton). For a
-**new** XRD:
+**Write the XRD yourself** (charter §5 has the reason). Open
+`control-plane-project-charter/references/charter/xrd-design.md` (the design rules) and
+`control-plane-project-charter/references/charter/v2-resources.md#authoring-the-xrd` (the v2
+skeleton) now. For a **new** XRD:
 
 | Field | Value |
 |---|---|
