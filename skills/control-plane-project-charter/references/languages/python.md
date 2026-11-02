@@ -1,5 +1,9 @@
 # Python
 
+- [Where everything is](#where-everything-is)
+- [Set up the venv first](#set-up-the-venv-first)
+- [Layout: SDK or embedded](#layout-sdk-or-embedded)
+
 The helper scripts ship with the `author-composition` skill, not the project. Write their full
 path, from that skill's directory, into every command: a shell variable set in one command is
 gone by the next.
