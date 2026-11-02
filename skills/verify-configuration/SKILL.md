@@ -122,9 +122,9 @@ run in flight: in many agents a session's jobs die with it, leaving the KIND clu
 
 **Tear down with `up project stop`** from the project root, but only after deleting the XRs you
 applied and waiting until `kubectl get managed -A` is empty: `up project stop` deletes the
-control plane with whatever is still on it, and the cloud resources behind it stay. The steps,
-what to do when deletion hangs, and what a hand-deleted cluster leaves behind:
-`control-plane-project-charter/references/charter/targets.md` (Teardown and leftovers).
+control plane with whatever is still on it, and the cloud resources behind it stay. For the
+steps, what to do when deletion hangs, and what a hand-deleted cluster leaves behind, open
+`control-plane-project-charter/references/charter/targets.md#teardown-and-leftovers` now.
 
 ### Never
 
